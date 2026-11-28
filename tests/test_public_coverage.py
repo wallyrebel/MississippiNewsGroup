@@ -7,6 +7,16 @@ from audit_publication import review_posts
 
 
 class PublicCoverageTests(unittest.TestCase):
+    def test_sportsbook_signup_offer_is_excluded_and_reporting_about_regulation_counts(self):
+        posts = review_posts([
+            ("BetMGM offers new users first-bet refund up to $1,500 with code FOXNEWS", "/offer",
+             "New users must enter the bonus code to receive a refund in bonus bets."),
+            ("Commission reviews sportsbook signup offers", "/hearing",
+             "The gaming commission heard testimony about how bonus bets are advertised."),
+        ])
+        self.assertIn("sportsbook signup promotion", posts[0]["exclusions"])
+        self.assertEqual(posts[1]["exclusions"], [])
+
     def test_literal_null_with_source_credit_is_not_a_news_story(self):
         posts = review_posts([
             ("null", "/placeholder", '<p>null</p><p><em>Source: <a href="/feed">Original Article</a></em></p>'),

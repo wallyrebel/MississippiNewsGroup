@@ -85,6 +85,9 @@ def review_posts(rows):
         flags = []
         if "as an amazon associate" in text.casefold() or "earn from qualifying purchases" in text.casefold():
             flags.append("affiliate shopping")
+        if (re.search(r"^(?:betmgm|draftkings|fanduel|betr)\b.{0,45}\b(?:bonus code|offers? new users)\b", title, re.I)
+                and re.search(r"\b(?:bonus bets?|first[- ]bet|sign[- ]up|promo code)\b", text, re.I)):
+            flags.append("sportsbook signup promotion")
         if not text or not normalized:
             flags.append("empty title or body")
         if normalized == "null" or body_words in {"null", "null source original article"}:
