@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+  <channel>
+    <title>Alcorn County local public records</title>
+    <link>https://alcornnewsms.com/</link>
+    <description>Locally reported records from official sources in Corinth and Alcorn County.</description>
+    <item>
+      <title>Corinth and Rienzi libraries offer three ways to leave a record for Alcorn County in 2076</title>
+      <link>https://www.nereg.lib.ms.us/america250/</link>
+      <pubDate>Sat, 28 Nov 2026 19:16:09 GMT</pubDate>
+      <description>A favorite hometown meal, a school-day memory or a description of an ordinary workday could become part of the historical record in Corinth. Northeast Regional Library is collecting handwritten accounts of life in 2026 for a time capsule that will be sealed at its Corinth headquarters Thursday, Dec. 31, at 2:50 p.m. The planned opening is Dec. 31, 2076. Alcorn County residents can pick up a questionnaire at a branch or print one from the library’s America250 project page. There are three versions. The adult form asks about daily routines and a favorite order at a local restaurant. The student form asks about such things as games, chores and a favorite memory from the past year. An early-reader form gives younger children their own way to participate. The Corinth Public Library is at 1023 Fillmore Street. Its regular hours are 9 a.m. to 8 p.m. Monday through Thursday and 9 a.m. to 5 p.m. Friday and Saturday. The Rienzi branch, at 5 School Street, lists Tuesday hours of 10 a.m. to 4 p.m. and Saturday hours of 10 a.m. to 3 p.m. The regional system lists Dec. 24 and 25 as closures at all branches. The library describes the capsule as a four-county project and especially invites memories of military service. The three printable questionnaires are linked on its project page. For questions about getting material to headquarters before sealing, the Corinth branch lists 662-287-2441. Sources: https://www.nereg.lib.ms.us/america250/ . https://www.nereg.lib.ms.us/corinth-library/ . https://www.nereg.lib.ms.us/rienzi-public-library/ . https://www.nereg.lib.ms.us/wp-content/uploads/2026/11/250-adult-questionnaire.pdf . https://www.nereg.lib.ms.us/wp-content/uploads/2026/11/250-early-reader-questionnaire.pdf . https://www.nereg.lib.ms.us/wp-content/uploads/2026/11/250-juvenile-questionnaire.pdf . https://www.nereg.lib.ms.us/ .</description>
+      <guid isPermaLink="false">alcorn-corinth-rienzi-library-time-capsule-questionnaires-2026</guid>
+      <source url="https://www.nereg.lib.ms.us/america250/">Northeast Regional Library System</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/alcorn-corinth-rienzi-library-time-capsule-questionnaires-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+  </channel>
+</rss>
