@@ -5,6 +5,15 @@
     <link>https://mississippideltareport.com/</link>
     <description>Local reporting from public records with links to original sources in the Mississippi Delta.</description>
     <item>
+      <title>Leflore lists 43 Marketplace plans for 2027 compared with 34 in three other Delta counties</title>
+      <link>https://data.healthcare.gov/dataset/41dc577b-fb49-4281-82d7-864390197812</link>
+      <pubDate>Sat, 28 Nov 2026 19:04:03 GMT</pubDate>
+      <description>Where a Delta resident lives changes the selection of individual health insurance plans for 2027. A review of the federal Marketplace’s county-level medical plan file found 43 plans from three insurers in Leflore County. Bolivar, Coahoma and Washington counties each have 34 plans from two insurers. Ambetter Health offers 19 plans and UnitedHealthcare offers 15 in each of the four counties. Oscar Health Plan accounts for the nine additional choices in Leflore. For shoppers looking at Silver plans alone, the federal file lists 16 in Leflore and 12 in each of the other three counties. Each count represents a separate plan ID available in that county. The extra choices do not change the lowest advertised Silver premium in this comparison. For one 40-year-old adult, the lowest Silver rate is $775.11 a month in all four counties before tax credits. An applicant’s household information determines the price displayed after any credit. HealthCare.gov lists Dec. 15 as the deadline to select or change a plan for coverage beginning Jan. 1, with payment of the first premium. Sources: https://data.healthcare.gov/dataset/41dc577b-fb49-4281-82d7-864390197812 . https://www.healthcare.gov/health-plan-information/ . https://www.healthcare.gov/quick-guide/dates-and-deadlines/ . https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0 .</description>
+      <guid isPermaLink="false">delta-2027-marketplace-leflore-bolivar-coahoma-washington</guid>
+      <source url="https://data.healthcare.gov/dataset/41dc577b-fb49-4281-82d7-864390197812">Centers for Medicare &amp; Medicaid Services</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/delta-2027-marketplace-leflore-bolivar-coahoma-washington.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Clarksdale sets Friday entry deadline for its Tuesday night Disney Christmas parade</title>
       <link>https://www.visitclarksdale.com/new-events/2024/12/3/downtown-christmas-parade-2026</link>
       <pubDate>Fri, 27 Nov 2026 19:25:28 GMT</pubDate>

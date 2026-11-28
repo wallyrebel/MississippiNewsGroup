@@ -5,6 +5,15 @@
     <link>https://oxfordmsnews.com/</link>
     <description>Local reporting records with original sources for Oxford and Lafayette County.</description>
     <item>
+      <title>Oxford wind advisory begins at 9 a.m. Sunday as rain gives way to colder air</title>
+      <link>https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c705ce08f26ebea8ecc3605807f0eaa3b5621b2.001.1</link>
+      <pubDate>Sat, 28 Nov 2026 19:04:03 GMT</pubDate>
+      <description>Lafayette County will be under a wind advisory from 9 a.m. to 6 p.m. Sunday, Nov. 29. The National Weather Service expects southwest winds of 20 to 25 mph across the advisory area, with gusts reaching 40 mph. Drivers returning to Oxford after Thanksgiving may feel the wind particularly strongly in high-profile vehicles. The timing of the rain differs from the advisory hours. At Oxford, the weather service gives showers a 30 percent chance after 2 a.m. Sunday. The daytime forecast puts the chance of precipitation at 90 percent, with showers and thunderstorms before 5 p.m. Rainfall of a tenth to a quarter of an inch is possible. Oxford could reach 66 degrees before falling to around 55 in the afternoon. The wind shifts to the northwest Sunday night, when the forecast low is about 35 and gusts could still reach 35 mph. The weather service says loose outdoor items could blow around and falling limbs could cause isolated power outages. Sources: https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c705ce08f26ebea8ecc3605807f0eaa3b5621b2.001.1 . https://api.weather.gov/gridpoints/MEG/63,33/forecast .</description>
+      <guid isPermaLink="false">lafayette-oxford-sunday-wind-advisory-nov29-2026</guid>
+      <source url="https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c705ce08f26ebea8ecc3605807f0eaa3b5621b2.001.1">National Weather Service Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/lafayette-oxford-sunday-wind-advisory-nov29-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Oxford’s ice rink and light walk reopen Friday with an 8:30 p.m. last entry</title>
       <link>https://visitoxfordms.com/holly-jolly-oxford/oxford-on-ice/</link>
       <pubDate>Fri, 27 Nov 2026 19:16:16 GMT</pubDate>
