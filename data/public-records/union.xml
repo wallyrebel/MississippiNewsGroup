@@ -5,6 +5,15 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>Union County factories paid $3.8 million more in first quarter despite fewer jobs</title>
+      <link>https://data.bls.gov/cew/data/api/2026/1/area/28145.csv</link>
+      <pubDate>Sun, 29 Nov 2026 19:21:23 GMT</pubDate>
+      <description>Private manufacturers in Union County paid $77.6 million in wages in the first three months of 2026, nearly $3.8 million more than in the same months of 2025. They did it with a smaller workforce. The federal Quarterly Census of Employment and Wages counts 4,003 manufacturing jobs in the county in March, down 139, or 3.4%, from 4,142 in March 2025. The U.S. Bureau of Labor Statistics puts the industry’s average weekly wage at $1,470 for the quarter, up $119, or 8.8%, from $1,351. That is an average across covered jobs. It cannot establish that an individual employee received an 8.8% raise. The number of manufacturing establishments in the county fell from 47 to 46. Employment declined in each monthly count within the quarter as well. Manufacturers reported 4,108 jobs for January, 4,069 for February and 4,003 for March. The full-quarter payroll rose from $73,811,942 in 2025 to $77,608,064 in 2026. Manufacturing moved differently from the private sector as a whole. Across private employers in all industries, Union County recorded 10,833 March jobs, up 74 from 10,759 the previous March. The average weekly wage across private industries was $1,072. The figures count jobs at establishments located in the county. They do not measure unemployment among Union County residents. Sources: https://data.bls.gov/cew/data/api/2026/1/area/28145.csv . https://data.bls.gov/cew/data/api/2025/1/area/28145.csv .</description>
+      <guid isPermaLink="false">union-county-manufacturing-first-quarter-payroll-fewer-jobs-2026</guid>
+      <source url="https://data.bls.gov/cew/data/api/2026/1/area/28145.csv">U.S. Bureau of Labor Statistics</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/union-county-manufacturing-first-quarter-payroll-fewer-jobs-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Union County museum sets two Friday Poetry Out Loud meetings before Dec. 18 competition</title>
       <link>https://ucheritagemuseum.com/calendar/</link>
       <pubDate>Sun, 29 Nov 2026 19:09:13 GMT</pubDate>
