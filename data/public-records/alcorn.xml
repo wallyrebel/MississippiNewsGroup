@@ -5,6 +5,15 @@
     <link>https://alcornnewsms.com/</link>
     <description>Locally reported records from official sources in Corinth and Alcorn County.</description>
     <item>
+      <title>Alcorn County drops out of severe drought in the first December assessment</title>
+      <link>https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28003&amp;startdate=11%2F24%2F2026&amp;enddate=12%2F01%2F2026&amp;statisticsType=1</link>
+      <pubDate>Thu, 03 Dec 2026 19:00:50 GMT</pubDate>
+      <description>All of Alcorn County moved below the severe drought threshold on the Dec. 1 U.S. Drought Monitor map, released Thursday. One week earlier, 47.29% of the county was in severe drought. The remainder was in moderate drought. The new assessment places the entire county in moderate drought, including the areas around Corinth and Rienzi. The improvement sets Alcorn apart from neighboring Prentiss County, where 46.60% of the land remained in severe drought in both weeks. Neither county had land in the two highest categories, extreme or exceptional drought. The statewide picture moved in both directions. The area in severe drought or worse dipped from 83.59% to 82.93%, even as exceptional drought expanded from 27.75% to 30.49%. The Dec. 1 map reflects conditions through 6 a.m. Central Tuesday. Its percentages describe land area rather than the number of households affected. Sources: https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28003&amp;startdate=11%2F24%2F2026&amp;enddate=12%2F01%2F2026&amp;statisticsType=1 . https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28&amp;startdate=11/24/2026&amp;enddate=12/01/2026&amp;statisticsType=1 . https://droughtmonitor.unl.edu/data/png/20261201/20261201_ms_text.png . https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28117&amp;startdate=11%2F24%2F2026&amp;enddate=12%2F01%2F2026&amp;statisticsType=1 .</description>
+      <guid isPermaLink="false">alcorn-county-drought-monitor-december-1-2026</guid>
+      <source url="https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28003&amp;startdate=11%2F24%2F2026&amp;enddate=12%2F01%2F2026&amp;statisticsType=1">U.S. Drought Monitor</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/alcorn-county-drought-monitor-december-1-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Corinth and Rienzi libraries offer three ways to leave a record for Alcorn County in 2076</title>
       <link>https://www.nereg.lib.ms.us/america250/</link>
       <pubDate>Sat, 28 Nov 2026 19:16:09 GMT</pubDate>

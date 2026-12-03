@@ -5,6 +5,24 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>Senate committee advances Supreme Court map that keeps Union County in District 3</title>
+      <link>https://billstatus.lbo.ms.gov/sessions/20262E/daily-actions?date=2026-12-03</link>
+      <pubDate>Thu, 03 Dec 2026 19:00:50 GMT</pubDate>
+      <description>A Mississippi Senate committee recommended passage Thursday of the House bill redrawing the state’s Supreme Court districts. The version the House sent across the Capitol keeps Union County in the Third District. It would move Sunflower County into the Third from the First and move Attala and Winston counties from the Third into the First. House Bill 1 reached the Senate after the House tabled a motion to reconsider its Wednesday vote. The Senate referred it to Judiciary Division A, which recommended passage on Dec. 3. A separate election bill traveled the other way. The Senate sent Senate Bill 2001 to the House, where Judiciary B also recommended passage Thursday. The Senate version calls for a November 2027 special election for District 2, Position 1. That seat is outside Union County’s district. As of Thursday’s midday legislative report, neither measure had completed passage through both chambers. Sources: https://billstatus.lbo.ms.gov/sessions/20262E/daily-actions?date=2026-12-03 . https://billstatus.lbo.ms.gov/sessions/20262E/measures/HB/1 . https://billstatus.lbo.ms.gov/documents/ZG9jdW1lbnRzLzIwMjYyRS9odG1sL0hCLzAwMDEtMDA5OS9IQjAwMDFQUy5odG0 . https://billstatus.lbo.ms.gov/sessions/20262E/measures/SB/2001 . https://billstatus.lbo.ms.gov/documents/ZG9jdW1lbnRzLzIwMjYyRS9odG1sL1NCLzIwMDEtMjA5OS9TQjIwMDFQUy5odG0 .</description>
+      <guid isPermaLink="false">union-county-supreme-court-map-senate-committee-december-3</guid>
+      <source url="https://billstatus.lbo.ms.gov/sessions/20262E/daily-actions?date=2026-12-03">Mississippi Legislature</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/union-county-supreme-court-map-senate-committee-december-3.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
+      <title>December map keeps 80.16% of Union County in severe drought or worse</title>
+      <link>https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28145&amp;startdate=11%2F24%2F2026&amp;enddate=12%2F01%2F2026&amp;statisticsType=1</link>
+      <pubDate>Thu, 03 Dec 2026 19:00:50 GMT</pubDate>
+      <description>The first December drought assessment leaves 80.16% of Union County in severe drought or worse, the same share recorded a week earlier. Within that figure, 2.28% of the county was in extreme drought. None was classified as exceptional, the highest category used by the U.S. Drought Monitor. For readers comparing the colored areas on Thursday’s map, that leaves 77.88% of the county in severe drought alone and 19.84% in moderate drought. The entire county remained in at least moderate drought. Across Mississippi, 30.49% of the state was in exceptional drought, up from 27.75% the week before. The county and state figures both describe conditions at 6 a.m. Central on Tuesday, Dec. 1. Rain after that cutoff will not appear in the Dec. 3 release. The percentages measure land area, not the number of people or farms affected. Sources: https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28145&amp;startdate=11%2F24%2F2026&amp;enddate=12%2F01%2F2026&amp;statisticsType=1 . https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28&amp;startdate=11/24/2026&amp;enddate=12/01/2026&amp;statisticsType=1 . https://droughtmonitor.unl.edu/data/png/20261201/20261201_ms_text.png .</description>
+      <guid isPermaLink="false">union-county-drought-monitor-december-1-2026</guid>
+      <source url="https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28145&amp;startdate=11%2F24%2F2026&amp;enddate=12%2F01%2F2026&amp;statisticsType=1">U.S. Drought Monitor</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/union-county-drought-monitor-december-1-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>House proposal keeps Union County in Mississippi Supreme Court District 3</title>
       <link>https://billstatus.lbo.ms.gov/sessions/20262E/measures/HB/1</link>
       <pubDate>Wed, 02 Dec 2026 19:02:14 GMT</pubDate>
