@@ -5,6 +5,15 @@
     <link>https://alcornnewsms.com/</link>
     <description>Locally reported records from official sources in Corinth and Alcorn County.</description>
     <item>
+      <title>Corinth museum sessions bracket Saturday’s 5 p.m. parade, ahead of Sunday’s wetter outlook</title>
+      <link>https://api.weather.gov/gridpoints/MEG/98,60/forecast/hourly</link>
+      <pubDate>Fri, 04 Dec 2026 19:32:55 GMT</pubDate>
+      <description>Families in downtown Corinth on Saturday, December 5, 2026, can choose a Crossroads Museum Christmas Express session on either side of the 5 p.m. Christmas parade. The museum lists its first session from 2 to 4 p.m., ending an hour before the scheduled start of the parade. The second is from 6:30 to 8:30 p.m. at 221 North Fillmore Street in Corinth. Friday’s National Weather Service hourly forecast for Corinth puts the temperature at 74 degrees when the first session starts and around 70 at the scheduled parade start. The forecast gives a 2 percent chance of precipitation and winds around 5 mph in Corinth at 5 p.m. By 7 p.m., during the evening session, the temperature is forecast to be about 65. These are forecast values issued December 4, and they apply to Saturday in downtown Corinth. The museum says each session includes a visit with Santa and Mrs. Claus, story time, an ornament activity, hot chocolate and caroling. Families can use their own cameras or phones for pictures and children can wear pajamas. The museum links its event ticket page from its home page. Visit Corinth identifies the parade theme as A Fairytale Christmas. Decorated floats, vehicles and local bands are on the tourism office’s program. The National Weather Service expects a change on Sunday, with showers and thunderstorms in Corinth during the day. The Sunday schedule also includes a 2 p.m. Christmas concert by the Corinth Symphony Orchestra inside the Corinth Coliseum. Sources: https://api.weather.gov/gridpoints/MEG/98,60/forecast/hourly . https://www.crossroadsmuseum.com/ . https://www.crossroadsmuseum.com/visit-us . https://corinth.net/blog/what-is-happening-in-corinth . https://api.weather.gov/gridpoints/MEG/98,60/forecast .</description>
+      <guid isPermaLink="false">corinth-christmas-express-parade-hourly-outlook-december-5</guid>
+      <source url="https://api.weather.gov/gridpoints/MEG/98,60/forecast/hourly">Crossroads Museum, Visit Corinth and National Weather Service Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/corinth-christmas-express-parade-hourly-outlook-december-5.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Friday forecast puts showers in Kossuth during Sunday’s scheduled parade</title>
       <link>https://api.weather.gov/products/57359943-f780-4b3c-8a94-94b613e87c28</link>
       <pubDate>Fri, 04 Dec 2026 19:25:55 GMT</pubDate>
