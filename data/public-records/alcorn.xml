@@ -5,6 +5,15 @@
     <link>https://alcornnewsms.com/</link>
     <description>Locally reported records from official sources in Corinth and Alcorn County.</description>
     <item>
+      <title>Friday forecast puts showers in Kossuth during Sunday’s scheduled parade</title>
+      <link>https://api.weather.gov/products/57359943-f780-4b3c-8a94-94b613e87c28</link>
+      <pubDate>Fri, 04 Dec 2026 19:25:55 GMT</pubDate>
+      <description>The Friday forecast for Kossuth puts rain in the same window as the community’s scheduled Christmas parade on Sunday, Dec. 6. In its Dec. 4 hourly forecast, the National Weather Service gives Kossuth a 78 percent chance of precipitation at 3 p.m. Sunday, the advertised parade time, with rain showers, a temperature near 74 degrees and wind around 15 mph. The parade schedule previously reported by Alcorn County News calls for lineup at 2 p.m. That schedule and the weather forecast come from different sources. The forecast does not announce a change to the parade. The Memphis forecast office expects the rain to begin well before Sunday afternoon. Its Kossuth forecast calls for showers and thunderstorms after 4 a.m. Sunday, with an 80 percent chance of precipitation during the Saturday night period. During the day Sunday, the chance rises to 100 percent. Three-quarters of an inch to an inch of new rain is possible, with south-southwest winds of 15 to 25 mph and gusts up to 35 mph. Those totals and gusts apply to the daytime period rather than the parade hour alone. The regional forecast discussion issued late Friday morning says severe storms are possible with the weekend system. By Sunday night, the chance of rain at Kossuth falls to 20 percent, chiefly before midnight, with a low near 46. The weather service updates the point and hourly forecasts as the system approaches. Weather figures are from the December 4 forecast, not observations on parade day. Sources: https://api.weather.gov/products/57359943-f780-4b3c-8a94-94b613e87c28 . https://api.weather.gov/gridpoints/MEG/94,57/forecast . https://api.weather.gov/gridpoints/MEG/94,57/forecast/hourly . https://alcornnewsms.com/alcorn-county-news/kossuth-wenasoga-christmas-parades/ .</description>
+      <guid isPermaLink="false">kossuth-sunday-parade-hour-forecast-december-4</guid>
+      <source url="https://api.weather.gov/products/57359943-f780-4b3c-8a94-94b613e87c28">National Weather Service Memphis and Alcorn County News</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/kossuth-sunday-parade-hour-forecast-december-4.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Court map keeping Alcorn in Third District clears reconsideration in Senate</title>
       <link>https://billstatus.lbo.ms.gov/sessions/20262E/daily-actions?date=2026-12-04</link>
       <pubDate>Fri, 04 Dec 2026 19:13:02 GMT</pubDate>
