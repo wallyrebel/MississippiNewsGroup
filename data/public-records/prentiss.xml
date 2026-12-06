@@ -5,6 +5,15 @@
     <link>https://prentissnews.com/</link>
     <description>Verified public records for Prentiss County, Mississippi, with the original authority identified on each item.</description>
     <item>
+      <title>Booneville named in flash flood warning as Prentiss County remains under flood watch</title>
+      <link>https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e2a2070cf5c429cea1c5be3f24cecaa90c63ebe5.001.1</link>
+      <pubDate>Sun, 06 Dec 2026 19:03:21 GMT</pubDate>
+      <description>The National Weather Service named Booneville among the communities at risk for flash flooding in a warning extended Sunday morning. The warning includes Prentiss County through 2 p.m. Central on December 6. It followed broadcast reports of flash flooding across the warned area. Between one and three inches of rain had fallen across that area by the 11:19 a.m. bulletin, and another inch was possible. Those amounts describe the region covered by the warning. The bulletin did not identify a particular Booneville street as flooded or closed. The warning calls attention to small streams and creeks as well as roads, underpasses and other low spots where water can gather. The Weather Service advises drivers to turn around at flooded roads. Prentiss County is also included in a broader flood watch until 6 p.m. The watch covers several additional hours after the scheduled end of the warning. Current watch: https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f607f2bd02d8d610d450f44d1a4905ccda7e6880.003.1 . Official warning: https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e2a2070cf5c429cea1c5be3f24cecaa90c63ebe5.001.1 . https://www.weather.gov/safety/flood .</description>
+      <guid isPermaLink="false">booneville-prentiss-flash-flood-warning-december-6</guid>
+      <source url="https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e2a2070cf5c429cea1c5be3f24cecaa90c63ebe5.001.1">National Weather Service Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/booneville-prentiss-flash-flood-warning-december-6.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Baldwyn bridge project covers 11 acres in MDOT filing as state lists April bids</title>
       <link>https://mdot.ms.gov/applications/Schedule_of_Proposed_Projects/ProposedLetting.aspx/1000</link>
       <pubDate>Sun, 06 Dec 2026 04:01:53 GMT</pubDate>

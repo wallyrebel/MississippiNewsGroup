@@ -5,6 +5,15 @@
     <link>https://www.tva.com/learn/stem-awards</link>
     <description>Verified local entries from the TVA STEM classroom award roster.</description>
     <item>
+      <title>Flash flood warning for Tupelo and Lee County extended to 2 p.m. Sunday</title>
+      <link>https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e2a2070cf5c429cea1c5be3f24cecaa90c63ebe5.001.1</link>
+      <pubDate>Sun, 06 Dec 2026 19:03:21 GMT</pubDate>
+      <description>Tupelo and Lee County are under a flash flood warning through 2 p.m. Central Sunday, December 6, after broadcast media reported flash flooding in the warned area. The National Weather Service in Memphis extended the warning at 11:19 a.m. It said one to three inches of rain had fallen across the warned area, with up to another inch possible. The rainfall range covers parts of seven counties. The bulletin does not give a total for an individual street in Tupelo. The Weather Service identified small streams, low-lying neighborhoods and places with poor drainage as areas where water could spread. Underpasses, streets and highways can also flood. Drivers who encounter water across a road should turn around. The 2 p.m. expiration applies to this flash flood warning. A separate regional flood watch covering Lee County was scheduled to continue until 6 p.m. Sunday. Watch: https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f607f2bd02d8d610d450f44d1a4905ccda7e6880.003.1 . Official warning: https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e2a2070cf5c429cea1c5be3f24cecaa90c63ebe5.001.1 . https://www.weather.gov/safety/flood .</description>
+      <guid isPermaLink="false">tupelo-lee-flash-flood-warning-december-6-until-two</guid>
+      <source url="https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e2a2070cf5c429cea1c5be3f24cecaa90c63ebe5.001.1">National Weather Service Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/tupelo-lee-flash-flood-warning-december-6-until-two.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>MDOT lists MS 145 paving to the Tupelo city limits and intersection work near Bauhaus Drive</title>
       <link>https://mdot.ms.gov/applications/Schedule_of_Proposed_Projects/ProposedLetting.aspx/1000</link>
       <pubDate>Sun, 06 Dec 2026 04:01:53 GMT</pubDate>

@@ -5,6 +5,15 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>Minor flooding forecast for Etta after Little Tallahatchie reaches 24.75 feet</title>
+      <link>https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66ead8634e5e105a9638ac6da54f5224ed713034.001.1</link>
+      <pubDate>Sun, 06 Dec 2026 19:03:21 GMT</pubDate>
+      <description>The Little Tallahatchie Canal at Etta was a quarter-foot below flood stage at noon Sunday, December 6. The gauge measured 24.75 feet, up from 23.7 feet at 10 a.m. The National Weather Service in Memphis issued a river flood warning for the Etta reach affecting Union, Lafayette and Marshall counties. Its forecast calls for the water to crest at 25.5 feet Sunday evening and fall below the 25-foot flood stage later that evening. At 25 feet, water can spread across cropland between Mississippi 30 and County Road 46 and begin covering the unpaved part of Union County Road 47 near Mud Creek. Those are the expected impacts at that river height. The noon gauge reading alone does not establish a road closure. The warning runs until 4 a.m. Central Monday unless the Weather Service changes it. Drivers should turn around if water covers the road. Gauge observations, forecast and thresholds: https://water.noaa.gov/gauges/etam6 . Official warning: https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66ead8634e5e105a9638ac6da54f5224ed713034.001.1 . https://www.weather.gov/safety/flood .</description>
+      <guid isPermaLink="false">little-tallahatchie-etta-december-6-river-flood-warning</guid>
+      <source url="https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66ead8634e5e105a9638ac6da54f5224ed713034.001.1">National Weather Service Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/little-tallahatchie-etta-december-6-river-flood-warning.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>MDOT lists January bids for MS 9 resurfacing and I-22 traffic systems in Union County</title>
       <link>https://mdot.ms.gov/applications/Schedule_of_Proposed_Projects/ProposedLetting.aspx/1000</link>
       <pubDate>Sun, 06 Dec 2026 04:01:53 GMT</pubDate>
