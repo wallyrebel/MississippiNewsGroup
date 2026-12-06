@@ -5,6 +5,15 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>Union County enters flood watch with Little Tallahatchie at 12.35 feet at Etta</title>
+      <link>https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f61045690f87cbfab828cab9da06948819e0f982.001.1</link>
+      <pubDate>Sun, 06 Dec 2026 03:57:58 GMT</pubDate>
+      <description>Union County entered a flood watch at 9 p.m. Saturday, Dec. 5. At that hour the Little Tallahatchie River at Etta measured 12.35 feet, well below the 25-foot flood stage at the gauge. The National Weather Service in Memphis issued the watch at 2:18 p.m. Saturday and set its end for 6 p.m. Sunday, Dec. 6, Central time. The Etta reading is a snapshot of one river location. Smaller creeks, ditches and low spots elsewhere in the county can fill before the river at Etta reaches flood stage. The Weather Service says runoff from heavy rain could affect low-lying areas and that fallen leaves could clog storm drains. For residents following conditions in western Union County, the gauge lists 20 feet as action stage. At 25 feet, the Weather Service identifies cropland between State Highway 30 and County Road 46 and the unpaved stretch of County Road 47 near Mud Creek as places where water can spread. Those are impacts associated with higher river levels. The 9 p.m. reading supplies no evidence that those roads were underwater. Residents in flood-prone areas should follow later warnings and avoid driving into water covering a road. Official watch: https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f61045690f87cbfab828cab9da06948819e0f982.001.1 . Live Etta gauge, thresholds and impact descriptions: https://water.noaa.gov/gauges/etam6 . Flood safety: https://www.weather.gov/safety/flood .</description>
+      <guid isPermaLink="false">union-county-flood-watch-little-tallahatchie-etta-december-5</guid>
+      <source url="https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f61045690f87cbfab828cab9da06948819e0f982.001.1">National Weather Service Memphis and National Water Prediction Service</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/union-county-flood-watch-little-tallahatchie-etta-december-5.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Museum’s Human Library records Cheryl Kimmons Davis on her grandfather B.F. Ford</title>
       <link>https://www.youtube.com/watch?v=rUHRC9r8bhI</link>
       <pubDate>Sat, 05 Dec 2026 19:11:54 GMT</pubDate>
