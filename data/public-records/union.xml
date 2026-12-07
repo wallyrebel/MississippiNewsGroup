@@ -5,6 +5,15 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>Minor flooding reported at Etta as canal rises to 25.37 feet Sunday night</title>
+      <link>https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.16ab200fa96fefc4447b672ebd2b89426018e2e7.001.1</link>
+      <pubDate>Mon, 07 Dec 2026 04:03:09 GMT</pubDate>
+      <description>The Little Tallahatchie Canal at Etta reached 25.37 feet at 9 p.m. Sunday, December 6, above its 25-foot flood stage. The National Weather Service in Memphis confirmed minor flooding in an evening statement covering Union, Lafayette and Marshall counties. The water rose from 24.75 feet at noon to 25.02 feet at 4 p.m. and continued climbing after dark. The Weather Service identifies the cropland between Mississippi 30 and County Road 46 as especially exposed at this stage. Water begins covering the unpaved section of Union County Road 47 near Mud Creek at 25 feet, according to the agency. Drivers should turn around if water covers the road. The 9:35 p.m. river forecast put the gauge at 25.5 feet at midnight and 24.6 feet at 6 a.m. Monday. Those are forecast levels. The 9 p.m. reading was an observation. Current gauge, observations and forecast: https://water.noaa.gov/gauges/etam6 .</description>
+      <guid isPermaLink="false">etta-minor-flooding-observed-9pm-december-6</guid>
+      <source url="https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.16ab200fa96fefc4447b672ebd2b89426018e2e7.001.1">National Weather Service Memphis and National Water Prediction Service</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/etta-minor-flooding-observed-9pm-december-6.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>New Albany museum lists special Monday holiday hours and a morning ornament session</title>
       <link>https://ucheritagemuseum.com/calendar/#:~:text=Celebrate%20the%20Holidays%20at%20the%20Museum&amp;text=December%2021%2C%202026</link>
       <pubDate>Sun, 06 Dec 2026 19:09:13 GMT</pubDate>
