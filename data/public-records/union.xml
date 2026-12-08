@@ -5,6 +5,15 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>Flood warning ends at Etta as canal falls below 25 feet</title>
+      <link>https://api.weather.gov/products/1e66cc80-7c01-4db6-87af-6aa189651288</link>
+      <pubDate>Tue, 08 Dec 2026 04:02:57 GMT</pubDate>
+      <description>The National Weather Service in Memphis canceled the flood warning for the Little Tallahatchie Canal at Etta at 7:18 p.m. Monday, December 7. The morning warning, which had been extended into Tuesday, ended Monday evening. The cancellation applied to the Etta reach covered by the warning in Union, Lafayette and Marshall counties. The federal gauge shows when the canal slipped below its 25-foot flood stage. At 4:30 p.m. Monday the reading was 25.02 feet. Fifteen minutes later it was 24.98 feet. Water continued falling after the cancellation. The gauge registered 24.27 feet at 9 p.m., down 1.25 feet from the noon reading of 25.52. The Weather Service put bankfull stage at 20 feet. Its evening statement said the canal had crested and forecast that it would fall below 20 feet Tuesday morning, with further declines through the week. The 9 p.m. observation was still above bankfull. The gauge measures the water level at Etta and does not establish whether an individual road is passable. National Water Prediction Service gauge and observations https://water.noaa.gov/gauges/etam6 .</description>
+      <guid isPermaLink="false">etta-flood-warning-cancelled-december-7</guid>
+      <source url="https://api.weather.gov/products/1e66cc80-7c01-4db6-87af-6aa189651288">National Weather Service Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/etta-flood-warning-cancelled-december-7.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>East Union school building bids open Tuesday in New Albany</title>
       <link>https://www.planhouseplanroom.com/projects/21280/details/26-10-east-union-pre-k-k-building</link>
       <pubDate>Mon, 07 Dec 2026 19:04:20 GMT</pubDate>
