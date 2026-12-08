@@ -7,6 +7,15 @@ from audit_publication import review_posts
 
 
 class PublicCoverageTests(unittest.TestCase):
+    def test_late_archived_bulletin_is_excluded_but_new_storm_reporting_counts(self):
+        posts = review_posts([
+            ("December 6 weather outlook", "/archive", "<p>Archive correction, December 8, 2026. "
+             "It first appeared here on December 8 without the original date. The text below describes the December 6 outlook.</p>"),
+            ("Survey confirms storm damage", "/survey", "The weather service released the results of its field survey today."),
+        ])
+        self.assertIn("archived bulletin published late", posts[0]["exclusions"])
+        self.assertEqual(posts[1]["exclusions"], [])
+
     def test_sportsbook_signup_offer_is_excluded_and_reporting_about_regulation_counts(self):
         posts = review_posts([
             ("BetMGM offers new users first-bet refund up to $1,500 with code FOXNEWS", "/offer",

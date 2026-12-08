@@ -83,6 +83,9 @@ def review_posts(rows):
         normalized = " ".join(re.findall(r"\w+", title.casefold()))
         body_words = " ".join(re.findall(r"\w+", text.casefold()))
         flags = []
+        if (text.startswith("Archive correction, ") and
+                "without the original date. The text below describes the " in text):
+            flags.append("archived bulletin published late")
         if "as an amazon associate" in text.casefold() or "earn from qualifying purchases" in text.casefold():
             flags.append("affiliate shopping")
         if (re.search(r"^(?:betmgm|draftkings|fanduel|betr)\b.{0,45}\b(?:bonus code|offers? new users)\b", title, re.I)
