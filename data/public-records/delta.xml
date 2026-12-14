@@ -5,6 +5,15 @@
     <link>https://mississippideltareport.com/</link>
     <description>Local reporting from public records with links to original sources in the Mississippi Delta.</description>
     <item>
+      <title>Census counts put more than 1,000 school-age children in poverty in the Clarksdale district</title>
+      <link>https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/sd25-ms.txt</link>
+      <pubDate>Mon, 14 Dec 2026 18:58:05 GMT</pubDate>
+      <description>Of an estimated 2,164 children ages 5 to 17 living in the Clarksdale Municipal School District in 2025, 1,068 lived in families in poverty. That works out to about 49 percent. In the Coahoma County School District, the corresponding estimate was 459 of 1,436 children, about 32 percent. The districts together account for the Census Bureau’s estimate of 1,527 school-age children in families in poverty in Coahoma County. The county estimate carries a 90 percent confidence interval from 1,005 to 2,049. The district figures describe the residents of each district, including children who attend school elsewhere. The distinction matters for school budgets. The Education Department plans to use the 2025 figures to distribute fiscal 2028 Title I funding, according to the bureau’s Dec. 10 release. The tables do not tell districts how many dollars they will receive. Countywide, the estimate rises to 2,109 children when the figures include those younger than five. For residents of all ages, the county poverty estimate was 6,248, or 32.3 percent. Supporting records: Mississippi school districts https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/sd25-ms.txt . County confidence intervals https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25-ms.txt . Census release https://www.census.gov/newsroom/press-releases/2026/2025-saipe-states-counties-school-districts.html .</description>
+      <guid isPermaLink="false">coahoma-clarksdale-child-poverty-districts-federal-funding-2025</guid>
+      <source url="https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/sd25-ms.txt">United States Census Bureau</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/coahoma-clarksdale-child-poverty-districts-federal-funding-2025.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Clarksdale’s Sunflower River Walk reimbursement goes before state trustees Monday</title>
       <link>https://www.ms.gov/dfa/pmn/Home/DownloadAttachmentFile/e8588688-c00e-4f4c-a266-591264fafa1c</link>
       <pubDate>Sun, 13 Dec 2026 19:06:54 GMT</pubDate>
