@@ -5,6 +5,15 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>Census estimates 831 school-age children in poverty across Union County’s two districts</title>
+      <link>https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/sd25-ms.txt</link>
+      <pubDate>Mon, 14 Dec 2026 18:58:04 GMT</pubDate>
+      <description>An estimated 468 children ages 5 to 17 in the Union County School District and 363 in New Albany Public Schools lived in families in poverty in 2025. The U.S. Census Bureau released the figures Dec. 10. Together, the two district estimates total 831 children. The city district had the smaller count but the larger share. New Albany had an estimated 1,831 children ages 5 to 17 living within its boundaries, putting the share at about 20 percent. The county district had 3,104 children in that age group, putting its share at about 15 percent. Both denominators count children who live in the districts, regardless of where they attend school. The Education Department plans to use these estimates when allocating federal Title I money for fiscal 2028. The Census release gives child counts and population estimates. It does not assign either Union County district a dollar amount. A separate countywide measure includes younger children. For Union County residents from birth through age 17, the bureau estimates that 1,146 lived in poverty, or 17.4 percent. The bureau gives a 90 percent confidence interval of 706 to 1,586 children for that broader count. Supporting records: School district estimates https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/sd25-ms.txt . County estimates https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25-ms.txt . December 10 release and funding use https://www.census.gov/newsroom/press-releases/2026/2025-saipe-states-counties-school-districts.html .</description>
+      <guid isPermaLink="false">union-county-new-albany-school-district-poverty-2025</guid>
+      <source url="https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/sd25-ms.txt">United States Census Bureau</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/union-county-new-albany-school-district-poverty-2025.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>New Albany’s Erica Moore pins semifinal opponent in 11 seconds at Charger Challenge</title>
       <link>https://www.usawmembership.com/usaw_results/21952/results?page=5</link>
       <pubDate>Sun, 13 Dec 2026 19:06:55 GMT</pubDate>
