@@ -5,6 +5,15 @@
     <link>https://www.tva.com/learn/stem-awards</link>
     <description>Verified local entries from the TVA STEM classroom award roster.</description>
     <item>
+      <title>Census estimates 1,285 school-age children in poverty in Tupelo district, 966 in Lee County district</title>
+      <link>https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/sd25-ms.txt</link>
+      <pubDate>Tue, 15 Dec 2026 19:10:01 GMT</pubDate>
+      <description>Nearly the same number of school-age children lived in the Tupelo and Lee County school districts in 2025, but the estimated number living in families in poverty differed by 319, according to the U.S. Census Bureau. The bureau estimated that 1,285 of the 6,869 children ages 5 to 17 living in the Tupelo Public School District were in poverty, or about 18.7 percent. In the Lee County School District, the estimate was 966 of 6,808 children, about 14.2 percent. The figures are based on residence within district lines, not enrollment in the schools. A separate estimate for all of Lee County, which covers a different area than the Lee County School District, put the number of children ages 5 to 17 in families in poverty at 2,377, or 16.6 percent. The countywide count has a 90 percent confidence interval of 1,407 to 3,347. The Census Bureau released the estimates Dec. 10. The U.S. Department of Education plans to use them in allocating Title I money for the 2027–28 school year. The estimates are one step in that process and do not specify how much money local schools will receive. Supporting records: Mississippi district estimates https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/sd25-ms.txt . Mississippi county estimates https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25-ms.txt . December 10 release and funding timetable https://www.census.gov/newsroom/press-releases/2026/2025-saipe-states-counties-school-districts.html . District table definitions https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/school-district/2025-district-layout.txt . County table definitions https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/state-county/2025-estimate-layout.txt .</description>
+      <guid isPermaLink="false">tupelo-lee-county-census-school-age-poverty-2025</guid>
+      <source url="https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/sd25-ms.txt">U.S. Census Bureau, 2025 Small Area Income and Poverty Estimates</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/tupelo-lee-county-census-school-age-poverty-2025.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Tupelo Christian wins Class 1A Game Day cheer championship in Jackson</title>
       <link>https://www.misshsaa.com/2026/12/14/2026-mhsaa-cheer-championship-results/</link>
       <pubDate>Mon, 14 Dec 2026 18:58:07 GMT</pubDate>
