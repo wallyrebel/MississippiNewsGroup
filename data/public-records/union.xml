@@ -5,6 +5,33 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>New Albany forecast calls for 23 degrees overnight and a return to the 50s Wednesday</title>
+      <link>https://api.weather.gov/products/91f19f1f-eec0-4179-9b07-b9a94df5c833</link>
+      <pubDate>Tue, 15 Dec 2026 19:07:24 GMT</pubDate>
+      <description>New Albany is expected to spend much of Tuesday night below freezing before temperatures rebound into the 50s Wednesday afternoon. The National Weather Service forecasts a low around 23 degrees for the city and a high near 54 Wednesday. The hourly forecast updated shortly after noon Tuesday puts New Albany at 41 degrees at 6 p.m., 35 at 8 p.m. and 32 at 10 p.m. Every hourly reading from 11 p.m. Tuesday through 8 a.m. Wednesday is below freezing. For the Wednesday morning trip to school or work, the forecast calls for 24 degrees at 7 a.m. and 29 at 8 a.m. By 9 a.m. the temperature is expected to reach 37. Forecasters in Memphis expect Wednesday morning to be the coldest of the week across the Mid-South. They cited clear skies, dry air and light winds overnight, conditions that allow heat to escape quickly after sunset. The next night looks milder in New Albany, with a forecast low near 37 Wednesday night. Supporting records: Tuesday forecast discussion https://api.weather.gov/products/91f19f1f-eec0-4179-9b07-b9a94df5c833 . New Albany forecast https://api.weather.gov/gridpoints/MEG/81,39/forecast . Hourly temperatures https://api.weather.gov/gridpoints/MEG/81,39/forecast/hourly . New Albany location https://api.weather.gov/points/34.4943,-89.0078 .</description>
+      <guid isPermaLink="false">new-albany-freezing-hours-december-15-16-2026</guid>
+      <source url="https://api.weather.gov/products/91f19f1f-eec0-4179-9b07-b9a94df5c833">National Weather Service in Memphis, December 15 forecast for New Albany, Mississippi</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/new-albany-freezing-hours-december-15-16-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
+      <title>PERS lists Dec. 15 for annual deposits and Jan. 4 for next monthly benefit in Union County</title>
+      <link>https://www.pers.ms.gov/retiree-resources</link>
+      <pubDate>Tue, 15 Dec 2026 19:07:23 GMT</pubDate>
+      <description>Union County retirees who chose to receive their Mississippi public pension cost-of-living adjustment once a year by direct deposit have a payment scheduled Tuesday, Dec. 15. The Public Employees’ Retirement System of Mississippi lists Monday, Dec. 14, as the mailing date for paper checks. The state system counted 1,071 retirees and beneficiaries in Union County as of June 30, 2025. Benefits paid in the county totaled $30,824,773 for that fiscal year. The figure covers the year’s benefits. The county table does not specify how many people elected the December payment. PERS says retirees and beneficiaries receive the adjustment after at least one full fiscal year of benefits. Those who chose monthly installments already receive their adjustment through regular payments. The next regular direct deposit is scheduled for Monday, Jan. 4, 2027. Paper checks are scheduled to go in the mail Thursday, Dec. 31. The notice PERS sends in late June or early July shows the annual payment and federal tax withholding. Retirees who need a replacement notice can call 800-444-7377. The office is open from 8 a.m. to 5 p.m. weekdays except state holidays. Supporting records: Official benefit calendar and eligibility https://www.pers.ms.gov/retiree-resources . Fiscal 2025 county table, page 8 https://www.pers.ms.gov/Content/Supplemental/persfacts_figures.pdf . Annual adjustment notices https://www.pers.ms.gov/Content/General/Understanding_your_COLA_Notice.pdf . Contact information https://www.pers.ms.gov/contact .</description>
+      <guid isPermaLink="false">union-county-pers-annual-payment-december-january-2026</guid>
+      <source url="https://www.pers.ms.gov/retiree-resources">Public Employees’ Retirement System of Mississippi</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/union-county-pers-annual-payment-december-january-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
+      <title>New Albany students finish Thursday, Union County students Friday before Christmas break</title>
+      <link>https://newalbanyschools.us/PDF/calendar27.pdf</link>
+      <pubDate>Tue, 15 Dec 2026 19:07:22 GMT</pubDate>
+      <description>New Albany students will finish classes for Christmas break a day earlier than their Union County School District neighbors. Both districts mark the last day for students as a shortened, 60% day, but New Albany has it on Thursday, Dec. 17, and the county has it on Friday, Dec. 18. The difference also applies to the grading period. New Albany ended its nine weeks Dec. 11 and set aside Friday, Dec. 18, for staff development. The county’s nine weeks run through Friday. Neither district’s yearlong calendar gives a dismissal time for the shortened day. New Albany lists Christmas break from Dec. 19 through Jan. 3. The county lists Dec. 21 through Jan. 1. The different dates on the calendars include different weekends, and students in both districts have the same return date. Monday, Jan. 4, is a professional development day in both districts. Students return Tuesday, Jan. 5, 2027, and both districts plan to issue report cards Friday, Jan. 8. Supporting records: New Albany school calendar https://newalbanyschools.us/PDF/calendar27.pdf . Union County school calendar https://content.myconnectsuite.com/api/documents/1c9669e88956468c8d012be0b8586018 .</description>
+      <guid isPermaLink="false">union-county-new-albany-school-christmas-dismissal-december-2026</guid>
+      <source url="https://newalbanyschools.us/PDF/calendar27.pdf">New Albany School District and Union County School District, 2026–27 school calendars</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/union-county-new-albany-school-christmas-dismissal-december-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>New Albany sets Aug. 3 start and May 19 graduation on its 2027–28 school calendar</title>
       <link>https://newalbanyschools.us/PDF/calendar28.pdf</link>
       <pubDate>Mon, 14 Dec 2026 19:05:52 GMT</pubDate>
