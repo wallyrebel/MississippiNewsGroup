@@ -5,6 +5,20 @@
     <link>https://oxfordmsnews.com/</link>
     <description>Local reporting records with original sources for Oxford and Lafayette County.</description>
     <item>
+      <title>Oxford forecast shows a 30-degree climb from 7 a.m. to 3 p.m. Wednesday</title>
+      <link>https://api.weather.gov/products/91f19f1f-eec0-4179-9b07-b9a94df5c833</link>
+      <pubDate>Tue, 15 Dec 2026 19:30:29 GMT</pubDate>
+      <description>Newsroom copy:
+Oxford could go from 24 degrees at 7 a.m. Wednesday, Dec. 16, 2026, to 54 degrees at 3 p.m., a 30-degree swing in eight hours, according to the National Weather Service’s hourly forecast.
+The drop to freezing comes Tuesday evening in the forecast for Oxford. The weather service expects 40 degrees at 6 p.m. Tuesday, Dec. 15, 2026, then 33 at 8 p.m. and 32 at 9 p.m.
+Every hourly forecast from 10 p.m. Tuesday through 8 a.m. Wednesday is below freezing. The forecast puts Oxford at 30 degrees at 8 a.m., 38 at 9 a.m. and 51 by noon.
+In its Tuesday morning forecast discussion, the National Weather Service in Memphis said it expected Wednesday morning to be the coldest of the week across the Mid-South. Clear skies, dry air and light winds will allow heat to escape quickly overnight, forecasters said.
+Reporting notes: National Weather Service in Memphis, forecast discussion issued at 11:29 a.m. Tuesday, Dec. 15, 2026. The Mid-South faces the coldest temperatures of the week Wednesday morning. Forecasters said overnight skies will be clear, air dry and winds light, letting heat escape quickly. The same agency’s hourly forecast for Oxford, Mississippi (MEG grid 63,33, Oxford location confirmed by the weather service) gives these predicted temperatures in degrees Fahrenheit, all times Central. Tuesday, Dec. 15, 2026 at 6 p.m. 40 degrees, 8 p.m. 33, 9 p.m. 32 (freezing), 10 p.m. 31 and 11 p.m. 30. Wednesday, Dec. 16, 2026 from midnight through 9 a.m. in hourly order 29, 27, 27, 27, 26, 26, 26, 24, 30, 38. Every hourly prediction from 10 p.m. Tuesday through 8 a.m. Wednesday is below freezing. Wednesday 7 a.m. 24, 8 a.m. 30, 9 a.m. 38, noon 51 and 3 p.m. 54. The eight hours from 7 a.m. to 3 p.m. show a 30-degree rise. All figures are forecasts. Supporting records: National Weather Service Memphis forecast discussion https://api.weather.gov/products/91f19f1f-eec0-4179-9b07-b9a94df5c833 . National Weather Service hourly forecast for Oxford https://api.weather.gov/gridpoints/MEG/63,33/forecast/hourly . Weather service point location https://api.weather.gov/points/34.3665,-89.5192 .</description>
+      <guid isPermaLink="false">oxford-freeze-hourly-december-15-16-2026</guid>
+      <source url="https://api.weather.gov/products/91f19f1f-eec0-4179-9b07-b9a94df5c833">National Weather Service in Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/oxford-freeze-hourly-december-15-16-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Census estimates 565 children ages 5 to 17 in poverty in Oxford School District, 443 in Lafayette County School District</title>
       <link>https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/sd25-ms.txt</link>
       <pubDate>Tue, 15 Dec 2026 19:10:00 GMT</pubDate>
