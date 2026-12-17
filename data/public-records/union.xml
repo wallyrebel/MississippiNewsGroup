@@ -5,6 +5,15 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>Drought retreats to 11.36% of Union County after covering 80.07% a week earlier</title>
+      <link>https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28145&amp;startdate=08%2F25%2F2026&amp;enddate=12%2F15%2F2026&amp;statisticsType=1</link>
+      <pubDate>Thu, 17 Dec 2026 19:04:57 GMT</pubDate>
+      <description>Drought now covers just over a tenth of Union County, down from four-fifths a week earlier. The U.S. Drought Monitor puts 11.36% of the county in moderate drought on its Dec. 15, 2026, map, released Thursday, Dec. 17. No part of Union County remains in severe, extreme or exceptional drought. A week earlier 80.07% of the county was in drought, including 2.65% in severe drought. The area in drought fell 68.71 percentage points in a week. The Dec. 15 share is the smallest in the weekly Union County records since Sept. 1. Much of the county still shows up in yellow on the map. That color marks abnormally dry conditions, one step below moderate drought. That category alone accounts for 87.26% of Union County. The remaining 1.38% is outside all five dry or drought categories. As recently as Dec. 1 the entire county was in drought. At that point 80.16% of its area was in severe drought or worse, including 2.28% in extreme drought. The percentages describe county area. They do not establish drought conditions at an individual home or farm. Supporting records: Union County weekly area percentages https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28145&amp;startdate=08%2F25%2F2026&amp;enddate=12%2F15%2F2026&amp;statisticsType=1 . December 15 Mississippi map https://droughtmonitor.unl.edu/data/png/20261215/20261215_ms_text.png . State percentages https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28&amp;startdate=11/24/2026&amp;enddate=12/15/2026&amp;statisticsType=1 .</description>
+      <guid isPermaLink="false">union-county-drought-area-december-15-2026</guid>
+      <source url="https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28145&amp;startdate=08%2F25%2F2026&amp;enddate=12%2F15%2F2026&amp;statisticsType=1">U.S. Drought Monitor</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/union-county-drought-area-december-15-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>New Albany forecast calls for 23 degrees overnight and a return to the 50s Wednesday</title>
       <link>https://api.weather.gov/products/91f19f1f-eec0-4179-9b07-b9a94df5c833</link>
       <pubDate>Tue, 15 Dec 2026 19:07:24 GMT</pubDate>
