@@ -5,6 +5,15 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>New Albany forecast calls for fog on two mornings and three nights below freezing</title>
+      <link>https://api.weather.gov/products/84bd8e45-db4e-4e24-8908-24e37ef63428</link>
+      <pubDate>Thu, 17 Dec 2026 19:14:19 GMT</pubDate>
+      <description>Patchy fog could develop in New Albany after 11 p.m. Thursday, Dec. 17, and linger into Friday morning, according to the National Weather Service in Memphis. The city’s forecast, updated at 12:26 p.m. Thursday, puts the overnight low near 29 degrees. Friday’s forecast calls for patchy fog before 8 a.m., followed by sunshine and a high near 51. The low Friday night is expected to reach 28 degrees. Fog could return after 2 a.m. Saturday, with areas of fog in the forecast until 9 a.m. Saturday should turn sunny with a high near 52. A low near 31 Saturday night would put New Albany below freezing for a third straight night. The forecast calls for a high near 59 Sunday, a low near 35 Sunday night and a high near 61 Monday. The weather service expects a dry start to the week, with rain more likely Tuesday. In New Albany, the chance of precipitation rises from 60% Tuesday to 90% Tuesday night. Supporting records: Memphis forecast discussion https://api.weather.gov/products/84bd8e45-db4e-4e24-8908-24e37ef63428 . New Albany point forecast https://forecast.weather.gov/MapClick.php?lat=34.494&amp;lon=-89.007 .</description>
+      <guid isPermaLink="false">new-albany-fog-weekend-forecast-december-17-2026</guid>
+      <source url="https://api.weather.gov/products/84bd8e45-db4e-4e24-8908-24e37ef63428">National Weather Service in Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/new-albany-fog-weekend-forecast-december-17-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Drought retreats to 11.36% of Union County after covering 80.07% a week earlier</title>
       <link>https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28145&amp;startdate=08%2F25%2F2026&amp;enddate=12%2F15%2F2026&amp;statisticsType=1</link>
       <pubDate>Thu, 17 Dec 2026 19:04:57 GMT</pubDate>
