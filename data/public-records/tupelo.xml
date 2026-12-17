@@ -5,6 +5,15 @@
     <link>https://www.tva.com/learn/stem-awards</link>
     <description>Verified local entries from the TVA STEM classroom award roster.</description>
     <item>
+      <title>Tupelo forecast shows fog and freezing temperatures at eight hourly readings Saturday morning</title>
+      <link>https://api.weather.gov/gridpoints/MEG/93,29/forecast/hourly</link>
+      <pubDate>Thu, 17 Dec 2026 19:25:37 GMT</pubDate>
+      <description>The National Weather Service’s hourly forecast for Tupelo shows fog and temperatures at or below freezing at eight consecutive hourly readings Saturday, Dec. 19, from 1 a.m. through 8 a.m. That is the longest stretch of overlap in the city’s forecast for the next three mornings. Thursday’s 12:26 p.m. forecast shows patchy fog in Tupelo starting at 10 p.m. Thursday, when the temperature is forecast to be 37 degrees. The temperature is expected to reach 32 at 3 a.m. Friday and fall to 29 by 7 a.m. The forecast calls for sunshine and a high near 52 Friday. On Saturday, the forecast shows 28 degrees at both 6 and 7 a.m., then 32 at 8 a.m. Fog is expected to give way to sunshine with an afternoon high near 53. Sunday’s hourly forecast shows patchy fog at 3, 4 and 5 a.m., with temperatures falling from 31 to 29 over those three readings. The forecast high for Sunday is near 60. Supporting records: Tupelo hourly forecast https://api.weather.gov/gridpoints/MEG/93,29/forecast/hourly . Tupelo seven-day forecast https://forecast.weather.gov/MapClick.php?lat=34.258&amp;lon=-88.703 .</description>
+      <guid isPermaLink="false">tupelo-hourly-fog-forecast-december-18-20-2026</guid>
+      <source url="https://api.weather.gov/gridpoints/MEG/93,29/forecast/hourly">National Weather Service in Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/tupelo-hourly-fog-forecast-december-18-20-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Tupelo hosts Louisville after three December losses by a combined 11 points for Golden Wave boys</title>
       <link>https://www.maxpreps.com/ms/basketball/game/louisville-vs-tupelo/12-17-2026/?c=ec1447b2-de53-4cae-9abb-2af2b76ad03b</link>
       <pubDate>Thu, 17 Dec 2026 19:14:20 GMT</pubDate>
