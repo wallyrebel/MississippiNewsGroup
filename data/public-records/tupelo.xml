@@ -5,6 +5,15 @@
     <link>https://www.tva.com/learn/stem-awards</link>
     <description>Verified local entries from the TVA STEM classroom award roster.</description>
     <item>
+      <title>Wednesday severe storm risk drops to Level 1 in Tupelo</title>
+      <link>https://www.spc.noaa.gov/products/outlook/archive/2026/day2otlk_20261222_1730.html</link>
+      <pubDate>Tue, 22 Dec 2026 19:03:14 GMT</pubDate>
+      <description>The Storm Prediction Center lowered Tupelo’s severe storm risk for Wednesday, Dec. 23, from slight to marginal in its Tuesday update. The new outlook puts the city at Level 1 of 5 on Wednesday, down from Level 2 in Monday’s forecast. The risk is also marginal Tuesday night. The National Weather Service in Memphis said storms could move quickly across northern Mississippi late Wednesday morning. That could limit how much time they have to organize, although damaging winds and a tornado remain possible in the region. Rain is most likely in Tupelo later Tuesday evening. The weather service’s 12:26 p.m. Central update put the chance at 33% at 6 p.m., down from 79% in the previous day’s forecast. The updated chance rises to 72% by 7 p.m. and 100% at 8 p.m. Wednesday’s hourly chances climb from 12% at 7 a.m. to 90% at 10 a.m. and 97% at noon. Those are chances of precipitation. They do not measure the likelihood of a severe storm. Forecasters expect a high near 70 degrees Wednesday and a low around 28 that night. The forecast calls for a high of 42 on Christmas Eve and a low of 24 that night. Supporting records: Wednesday outlook https://www.spc.noaa.gov/products/outlook/archive/2026/day2otlk_20261222_1730.html . City forecast https://forecast.weather.gov/MapClick.php?lat=34.257&amp;lon=-88.703 . Hourly NWS precipitation chances https://api.weather.gov/gridpoints/MEG/93,29/forecast/hourly . National Weather Service Memphis discussion https://api.weather.gov/products/5c87bc97-fdb8-4f3b-a817-62ac78e1a42a . Tuesday outlook https://www.spc.noaa.gov/products/outlook/archive/2026/day1otlk_20261222_1630.html . Storm safety https://www.weather.gov/safety/thunderstorm-during . Monday outlook https://newstupelo.com/tupelo-news/tupelo-faces-slight-severe-storm-risk-wednesday/ .</description>
+      <guid isPermaLink="false">tupelo-marginal-wednesday-storm-update-dec22-2026</guid>
+      <source url="https://www.spc.noaa.gov/products/outlook/archive/2026/day2otlk_20261222_1730.html">National Weather Service and NOAA Storm Prediction Center</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/tupelo-marginal-wednesday-storm-update-dec22-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Tupelo and Neshoba Central girls bring matching four-game win streaks to Dec. 28 matchup</title>
       <link>https://www.maxpreps.com/ms/basketball/girls/game/neshoba-central-philadelphia-vs-tupelo/12-28-2026/?c=a148a527-a4bc-45dd-962e-eafbd999a7df</link>
       <pubDate>Mon, 21 Dec 2026 19:08:52 GMT</pubDate>
