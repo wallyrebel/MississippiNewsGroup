@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev.js",
     "dev:weather": "node scripts/weather-dev.js",
-    "test:weather": "node --test tests/weather.test.js"
+    "test:weather": "node --test tests/weather.test.js tests/weather-cache.test.js tests/presenter.test.js tests/studio.test.js"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

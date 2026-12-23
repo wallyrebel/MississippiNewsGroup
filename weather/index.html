@@ -16,31 +16,47 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/weather/weather.css">
-  <script src="/weather/model.js" defer></script><script src="/weather/radar-map.js" defer></script><script src="/weather/weather.js" defer></script>
+  <link rel="stylesheet" href="/weather/weather.css?v=20261223b">
+  <script src="/weather/model.js?v=20261223b" defer></script><script src="/weather/radar-map.js?v=20261223b" defer></script><script src="/weather/studio.js?v=20261223b" defer></script><script src="/weather/weather.js?v=20261223b" defer></script>
 </head>
 <body>
-  <div class="page-tools"><a href="/">← Mississippi News Group</a><span>Statewide weather, around the clock</span><a href="/weather/live">Open broadcast view ↗</a></div>
+  <div class="page-tools"><a href="/">← Mississippi News Group</a><button id="studio-open" type="button" hidden>Presenter controls</button><a href="/weather/live">Open broadcast view ↗</a></div>
   <main class="weather-board" id="board">
     <header class="masthead">
       <a class="brand" href="/" aria-label="Mississippi News Group home"><img src="/assets/logo-256.png" alt="" width="60" height="60"><span>MISSISSIPPI<br><b>NEWS GROUP</b></span></a>
-      <div class="title-block"><p class="eyebrow">FROM THE DELTA TO THE COAST</p><h1>Mississippi <span>Weather</span></h1></div>
-      <div class="clock-block"><span class="auto-label"><i></i> AUTOMATIC UPDATES</span><time id="clock">—</time><span id="date">Central Time</span></div>
+      <div class="title-block"><p id="coverage" class="eyebrow">STATEWIDE COVERAGE</p><h1>Mississippi <span>Weather</span></h1></div>
+      <div class="clock-block"><span id="program-label">24-HOUR WEATHER</span><time id="clock">—</time><span id="date">Central Time</span></div>
     </header>
     <nav class="regions" id="regions" aria-label="Forecast region"></nav>
     <div class="dashboard">
       <section class="radar-panel" aria-labelledby="radar-title">
-        <div class="panel-heading"><div><span class="live-dot"></span><h2 id="radar-title">STATEWIDE RADAR</h2><span class="sub-label">NOAA · Doppler reflectivity mosaic</span></div><span id="radar-status" class="status">Connecting to NOAA…</span></div>
-        <div class="map-wrap">
+        <div class="panel-heading"><div><span class="live-dot"></span><h2 id="radar-title">STATEWIDE RADAR</h2><span id="radar-product" class="sub-label">NOAA · Base reflectivity</span></div><span id="radar-status" class="status">Connecting to NOAA…</span></div>
+        <div class="map-wrap" data-wx-map>
           <svg id="radar-map" viewBox="0 0 1000 680" role="img" aria-label="Mississippi radar with county boundaries and available warning polygons"><defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="#334962" stroke-width="0.4"/></pattern></defs><rect x="-5000" y="-5000" width="10000" height="10000" fill="#0b2035"/><rect x="-5000" y="-5000" width="10000" height="10000" fill="url(#grid)"/><g id="states"></g><g id="counties"></g><g id="radar-images"></g><g id="alert-shapes"></g><g id="map-labels"></g></svg>
           <div class="map-caption"><span class="map-kicker" id="radar-tour-status">MISSISSIPPI RADAR TOUR</span><span id="map-message">Loading official radar frames</span></div>
-          <div class="radar-legend"><span>LIGHT</span><i></i><span>HEAVY</span><small>dBZ</small></div>
+          <div id="station-scale" hidden><img alt="" id="station-legend" hidden><span id="station-caption"></span></div>
+          <div id="reflectivity-scale" class="radar-legend"><span>LIGHT</span><i></i><span>HEAVY</span><small>dBZ</small></div>
           <div class="map-attribution">Radar: NOAA / NWS · Boundaries: U.S. Census Bureau</div>
         </div>
-        <div class="radar-controls"><button id="radar-play" type="button" aria-label="Pause radar animation">Ⅱ</button><input id="radar-timeline" type="range" min="0" max="0" value="0" aria-label="Radar frame"><span id="radar-time">Waiting for radar</span><button id="latest-radar" type="button">Latest</button></div>
+        <div class="radar-controls"><span id="frame-label">RADAR LOOP</span><button id="radar-play" type="button" aria-label="Pause radar animation">Ⅱ</button><input id="radar-timeline" type="range" min="0" max="0" value="0" aria-label="Radar frame"><span id="radar-time">Waiting for radar</span><button id="latest-radar" type="button">Latest</button><span id="map-key">NWS alerts</span></div>
         <section id="main-feature" class="main-feature" hidden aria-labelledby="feature-title"><div class="panel-heading"><h2 id="feature-title"></h2><span id="feature-source" class="status"></span></div><div id="feature-content" class="feature-content"></div><div id="feature-note" class="feature-note"></div></section>
         <div id="show-progress" class="show-progress" aria-label="Automatic weather show"></div>
       </section>
+      <aside class="warning-rail" id="warning-rail" aria-label="Selected National Weather Service alert" hidden>
+        <div class="warning-head">
+          <span id="warning-source">NATIONAL WEATHER SERVICE</span>
+          <h2 id="warning-type"></h2>
+        </div>
+        <div class="warning-body">
+          <div class="warning-label">Affected areas</div>
+          <p id="warning-area"></p>
+          <div class="warning-times"><div><span class="warning-label">Issued</span><strong id="warning-issued"></strong></div><div><span class="warning-label" id="warning-time-label">Until</span><strong id="warning-until"></strong></div></div>
+          <div class="warning-label" id="warning-note-label">NWS bulletin</div>
+          <p id="warning-note"></p>
+          <div id="warning-other"></div>
+        </div>
+        <div id="warning-footer"></div>
+      </aside>
       <aside class="sidebar">
         <section class="local-forecast" aria-labelledby="city-name"><div class="forecast-heading"><p class="eyebrow" id="region-name">LOCAL FORECAST</p><select id="city-select" aria-label="Choose forecast city"></select></div><h2 id="city-name">Jackson</h2><div class="hero-weather"><div><span id="hero-temp">—</span><span class="degree">°F</span></div><div id="hero-icon" class="weather-icon" aria-hidden="true"></div></div><div class="period-name" id="period-name">Waiting for NWS forecast</div><p id="hero-summary">Connecting to the National Weather Service.</p><div class="weather-metrics"><div><span>RAIN CHANCE</span><strong id="rain-chance">—</strong></div><div><span>WIND</span><strong id="wind">—</strong></div></div><div id="forecast-status" class="source-note">Source: National Weather Service</div></section>
         <section class="alerts-panel" aria-labelledby="alerts-title"><div class="section-heading"><h2 id="alerts-title">WATCHES & WARNINGS</h2><span id="alert-count">—</span></div><div id="alert-spotlight" class="alert-spotlight" role="status">Checking active NWS alerts…</div><button id="alerts-open" type="button" class="text-button">View all alerts & instructions ↗</button><small id="alert-status">Waiting for official alert feed</small></section>

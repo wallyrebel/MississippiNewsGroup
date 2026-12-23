@@ -74,3 +74,38 @@ test('camera catalog only exposes official public MDOT snapshots',async()=>{
  assert.equal(validCamera({type:'image',url:'https://mdottraffic.com.evil.example/thumbnail',countyFips:'28049'}),false);
  assert.equal(validCamera({type:'image',url:'https://www.mdottraffic.com/images/novideo.jpg',countyFips:'28049'}),false);
 });
+
+test('bulletin expiry and warning end remain distinct for live and cached alerts',()=>{
+  const expires='2026-10-09T20:00:00Z',ends='2026-10-10T02:00:00Z';
+  const [warning]=M.normalizeAlerts({features:[feature('Flood Warning',{expires,ends})]},now);
+  assert.equal(M.alertEnd(warning),ends);
+  assert.equal(M.alertEnd({...warning,ends:null}),null);
+  assert.equal(M.isActiveAlert(warning,Date.parse(expires)-1),true);
+  assert.equal(M.isActiveAlert(warning,Date.parse(expires)),false);
+  assert.deepEqual(M.activeAlerts([{...warning,ends:new Date(now).toISOString()}],now),[]);
+  assert.throws(()=>M.normalizeAlerts({features:[feature('Flood Warning',{expires:'invalid'})]},now),/Invalid/);
+});
+
+test('preserve official polygon, county codes and superseded ids for presenter focus',()=>{
+  const geometry={type:'Polygon',coordinates:[[[-89,34],[-88,34],[-88,35],[-89,34]]]};
+  const p={messageType:'Update',references:[{identifier:'old'}],geocode:{
+    SAME:['047001','028003','028003'],UGC:['MSZ040','MSC139','TNC001']
+  }};
+  const f={...feature('Tornado Warning',p),geometry};
+  const [a]=M.normalizeAlerts({features:[f,f]},now);
+  assert.deepEqual(a.geometry,geometry);
+  assert.deepEqual(a.same,['028003','028139']);
+  assert.deepEqual(a.replaces,['old']);
+  assert.equal(M.normalizeAlerts({features:[f,f]},now).length,1);
+  const [bad]=M.normalizeAlerts({features:[{...f,geometry:{type:'Polygon',coordinates:[]}}]},now);
+  assert.equal(bad.geometry,null);
+});
+
+test('urgent warnings include severe thunderstorms and extreme wind, without routine cameras',()=>{
+  for(const event of ['Severe Thunderstorm Warning','Extreme Wind Warning']){
+    const alerts=M.normalizeAlerts({features:[feature('Flood Warning'),feature('Tornado Watch'),feature(event)]},now);
+    assert.equal(alerts[0].event,event);
+    assert.deepEqual(M.showSequence(alerts),['warnings','radar']);
+    assert.deepEqual(M.spotlightAlerts(alerts),[alerts[0]]);
+  }
+});

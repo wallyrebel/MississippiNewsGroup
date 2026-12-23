@@ -6,6 +6,7 @@ const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.geojson':'application/geo+json','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon'};
 const handlers={
   '/.netlify/functions/weather-data':require('../netlify/functions/weather-data').handler,
+  '/.netlify/functions/weather-station':require('../netlify/functions/weather-station').handler,
   '/.netlify/functions/weather-cameras':require('../netlify/functions/weather-cameras').handler
 };
 http.createServer(async(req,res)=>{

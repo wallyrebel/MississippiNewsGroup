@@ -22,6 +22,97 @@
   const esc = text => String(text ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const selectedCity=()=>state.config.cities[state.cityIndex];
   const selectedRegion=()=>state.config.regions.find(r=>r.cities.includes(selectedCity().id));
+  let studio, focus=null, heldScene=null, previousRotation=true, activeBefore=null;
+  let panelChoice=showMode, homeRadar=radarChoice;
+  const reviewing=()=>Boolean(focus);
+  const requestedScene=()=>heldScene||radarScenes.find(s=>s.id===radarScene)||radarScenes[0];
+  const endLabel=a=>a.ends?'Until '+expiry(a.ends):'Bulletin expires '+expiry(a.expires);
+  const alertKey=a=>a?.id||a?.url;
+  const focusAlert=()=>focus?.alert&&state.alerts.find(a=>alertKey(a)===alertKey(focus.alert));
+  const actualSize=()=>{const rect=$('radar-map').getBoundingClientRect();return Math.round(rect.width/Math.max(1,rect.height)*100)/100;};
+  const commandScene=snap=>{
+    // A fixed source URL is intentional. Operator commands always take precedence.
+    if(snap.mode==='auto'&&!snap.commanded&&panelChoice!=='auto')return;
+    const wasHeld=reviewing(),isHeld=snap.mode!=='auto'||!!snap.alert;
+    if(!isHeld&&!wasHeld&&!snap.commanded)return;
+    if(isHeld&&!wasHeld){previousRotation=state.rotation;activeBefore=radarView||requestedScene();}
+    if(snap.commanded)panelChoice='auto';
+    focus=isHeld?snap:null;
+    state.rotation=isHeld?false:wasHeld?previousRotation:state.rotation;
+    renderRotation();
+    document.body.classList.toggle('studio-hold',isHeld);
+    document.body.classList.toggle('warning-focus',!!focus?.alert);
+    $('warning-rail').hidden=!focus?.alert;
+    $('program-label').textContent=focus?.alert?'NWS ALERT':isHeld?'RADAR':'24-HOUR WEATHER';
+    $('coverage').textContent=focus?.alert?'ALERT COVERAGE':isHeld?'RADAR COVERAGE':'STATEWIDE COVERAGE';
+    if(isHeld){
+      const requested=snap.bbox?{id:'focus',name:snap.alert?'Alert area':(snap.label||'Local').replace(/ radar$/i,''),bounds:snap.bbox}:
+        snap.alert?radarScenes[0]:radarView||activeBefore||radarScenes[0];
+      heldScene={id:requested.id,name:!snap.alert&&requested.name==='Alert area'?'Local':requested.name,bounds:requested.bounds};
+      showMode='radar';
+    }else{
+      heldScene=null;activeBefore=null;showMode='auto';
+      radarChoice=homeRadar;radarScene=radarChoice==='tour'?'statewide':radarChoice;
+      $('radar-view').value=radarChoice;
+    }
+    $('show-mode').value=showMode;
+    if(!isHeld||!wasHeld)setPlayback(true);
+    showIndex=0;setMainScene('radar');
+    renderWarning();renderAlertMap();
+    loadRadarScene();
+  };
+  function syncStudio(){
+    if(!studio)return;
+    studio.update(state.alerts,!alertsStale());
+    renderWarning();
+  }
+  function renderWarning(){
+    if(!focus?.alert)return;
+    const a=focusAlert();
+    if(!a){
+      $('warning-type').textContent='Alert update';
+      $('warning-area').textContent='Check weather.gov for the latest bulletin.';
+      for(const id of ['warning-issued','warning-until','warning-note','warning-other','warning-footer'])$(id).textContent='';
+      return;
+    }
+    const color=M.alertColor(a);
+    $('board').style.setProperty('--warning',color);
+    $('warning-source').textContent=alertsStale()?'LAST RECEIVED · FEED DELAYED':'NATIONAL WEATHER SERVICE';
+    $('warning-type').textContent=a.event;
+    $('program-label').textContent=document.body.classList.contains('wx-wide')?a.event+' · '+endLabel(a):'NWS ALERT';
+    $('warning-area').textContent=(a.areaDesc||'See NWS bulletin').replaceAll(', MS;', ';').replace(/, MS$/,'').split(';').map(s=>s.trim()).join(' • ');
+    $('warning-issued').textContent=expiry(a.sent);
+    $('warning-time-label').textContent=a.ends?'Until':'Bulletin expires';
+    $('warning-until').textContent=expiry(a.ends||a.expires);
+    const body=a.instruction||a.description||a.headline||'Check weather.gov for the latest bulletin.';
+    $('warning-note-label').textContent=a.instruction?'NWS instructions':'NWS bulletin';
+    $('warning-note').textContent=body.trim().replace(/\s+/g,' ');
+    const other=state.alerts.filter(s=>/Warning$/.test(s.event)&&alertKey(s)!==alertKey(a));
+    $('warning-other').textContent=other.length?'Also in Mississippi · '+other[0].event+' — '+other[0].areaDesc:'';
+    $('warning-footer').textContent=alertsStale()?'Delayed · Verify with the NWS':'NWS alerts checked '+time(state.alertsAt);
+  }
+  function setPlayback(playing){
+    if(playing)state.followLatest=false;
+    state.radarPlaying=playing;
+    $('radar-play').textContent=playing?'Ⅱ':'▶';
+    $('radar-play').setAttribute('aria-label',playing?'Pause radar animation':'Play radar animation');
+    $('frame-label').textContent=playing?'RADAR LOOP':state.followLatest?'LATEST SCAN':'PAUSED';
+    renderHealth();
+  }
+  function playback(action){
+    if(action==='latest'){
+      state.followLatest=true;state.frame=Math.max(0,state.frames.length-1);
+      showFrame();setPlayback(false);
+    }else if(action==='play')setPlayback(!state.radarPlaying);
+  }
+  function mountStudio(){
+    if(!window.WXStudio)return;
+    studio=window.WXStudio.mount({broadcast,name:'Mississippi News Group',
+      getBounds:()=>R.geographicBounds(radarView),onPlayback:playback,onChange:commandScene,onProduct});
+    $('studio-open').hidden=false;
+    $('studio-open').onclick=()=>studio.toggle();
+    if(studio.state().mode!=='auto')commandScene(studio.state());
+  }
   function svg(tag,attrs={},text) {const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);if(text) el.textContent=text;return el;}
   async function getJSON(url) {
     const response=await fetch(url,{signal:AbortSignal.timeout(28000),cache:'no-cache'});
@@ -86,7 +177,7 @@
       return `<div class="region-row"><span class="row-name">${esc(city.name)}</span><small>${entry&&forecastStale(entry)?'Delayed':esc(p?.shortForecast||'Loading…')}</small><span class="row-temp">${p?.temperature??'—'}°</span></div>`;
     }).join('');
   }
-  function renderRotation() {$('rotation-toggle').textContent=state.rotation?'Pause city rotation':'Resume city rotation';}
+  function renderRotation() {$('rotation-toggle').textContent=reviewing()?'Return to automatic show':state.rotation?'Pause city rotation':'Resume city rotation';}
 
   const xy=R.xy;
   function geoPath(geometry) {
@@ -100,18 +191,103 @@
       for(const feature of states.features) $('states').append(svg('path',{d:geoPath(feature.geometry),class:`state-shape ${feature.properties.STATE==='28'?'mississippi':''}`}));
       state.countyFeatures=counties.features;
       for(const feature of counties.features) $('counties').append(svg('path',{d:geoPath(feature.geometry),class:'county-shape'}));
-      renderLabels();renderAlertMap();
+      renderLabels();renderAlertMap();renderHealth();
     }catch{$('map-message').textContent='Map boundaries unavailable · retrying';setTimeout(loadMap,60000);}
   }
   function renderLabels() {
-    $('map-labels').replaceChildren();
-    const scale=(radarView?.height||680)/680;
-    const labels=[['ARKANSAS',-92.4,34.45],['LOUISIANA',-92.25,31.1],['ALABAMA',-87.1,33.1],['TENNESSEE',-89.6,35.17]];
-    for(const [name,lon,lat] of labels){const [x,y]=xy([lon,lat]);$('map-labels').append(svg('text',{x,y,class:'state-label','text-anchor':'middle',style:`font-size:${18*scale}px;letter-spacing:${3*scale}px`},name));}
-    const [gx,gy]=xy([-88.25,30.02]);$('map-labels').append(svg('text',{x:gx,y:gy,class:'water-label','text-anchor':'middle',style:`font-size:${20*scale}px;letter-spacing:${3*scale}px`},'GULF OF MEXICO'));
-    // Labels are intentionally thinned at the crowded Coast; selected city always appears.
-    const hidden=['cleveland','greenwood','brookhaven','bay-st-louis','biloxi','columbus','picayune'];
-    for(const city of state.config.cities){const active=city.id===selectedCity().id;if((!radarView||radarView.id==='statewide')&&hidden.includes(city.id)&&!active)continue;const [x,y]=xy([city.lon,city.lat]);const left=['greenville','clarksdale','natchez','vicksburg','southaven','mccomb','gulfport'].includes(city.id);$('map-labels').append(svg('circle',{cx:x,cy:y,r:(active?4.5:2.7)*scale,class:'city-dot','stroke-width':1.5*scale}),svg('text',{x:x+(left?-7:7)*scale,y:y-5*scale,'text-anchor':left?'end':'start',class:`city-label ${active?'selected':''}`,style:`font-size:${(active?26:22)*scale}px;stroke-width:${3*scale}px`},city.name));}
+    const g=$('map-labels');g.replaceChildren();
+    if(!radarView)return;
+    const {x:x0,y:y0,width,height}=radarView;
+    const px=height/Math.max($('radar-map').getBoundingClientRect().height,1);
+    const unit=Math.max(1,Math.min(1.48,$('board').getBoundingClientRect().width/1260));
+    const size=Math.max(broadcast?7:11,Math.min(17*unit,Math.min(24*height/680/px,22*unit)))*px;
+    const placed=[];
+    function put(x,y,label,font,klass,dot=false) {
+      const h=font*1.12,w=(label.length*.61+.5)*font;
+      const positions=dot?[1,-1]:[0];
+      for(const dir of positions){
+        const cx=x+dir*(w/2+.3*font),cy=y-(dot?.32*font:0);
+        const bounds=[cx-w/2,cy-h*.52,cx+w/2,cy+h*.52];
+        if(bounds[0]<x0+font*.3||bounds[1]<y0+font*.3||bounds[2]>x0+width-font*.3||bounds[3]>y0+height-font*.3)continue;
+        if(placed.some(b=>!(bounds[0]>b[2]||bounds[1]>b[3]||bounds[2]<b[0]||bounds[3]<b[1])))continue;
+        placed.push(bounds);
+        if(dot)g.append(svg('circle',{cx:x,cy:y,r:font*.17,class:'city-dot',style:'stroke-width:'+(font*.09)}));
+        g.append(svg('text',{x:cx,y:cy+font*.35,class:klass,'text-anchor':'middle',
+          style:'font-size:'+font+'px;stroke-width:'+font*.19+'px;letter-spacing:0'},label));
+        return;
+      }
+    }
+    // Nearby town labels use NWS point forecast coordinates. No extra weather
+    // requests are made for these context labels.
+    const northeast=[
+      ['Ripley',34.729,-88.95],['Walnut',34.9441,-88.9032],['Falkner',34.8393,-88.9484],
+      ['Blue Mountain',34.6739,-89.0262],['New Albany',34.4943,-89.0078],
+      ['Booneville',34.65,-88.56],['Ashland',34.8173,-89.1885],
+      ['Holly Springs',34.7673,-89.4675],['Pontotoc',34.2658,-88.9996]
+    ];
+    const cities=[...state.config.cities];
+    if(height<360)for(const [name,lat,lon] of northeast)cities.push({name,lat,lon});
+    const selected=selectedCity().id;
+    cities.sort((a,b)=>Number(b.id===selected)-Number(a.id===selected));
+    for(const city of cities){
+      const active=city.id===selected&&!focus?.alert;
+      if(radarView.id==='statewide'&&!active&&['cleveland','greenwood','brookhaven','bay-st-louis','biloxi','columbus','picayune','ripley'].includes(city.id))continue;
+      put(...xy([city.lon,city.lat]),city.name,(active?1.13:1)*size,'city-label'+(active?' selected':''),true);
+    }
+    if(height<360)for(const feature of state.countyFeatures){
+      const poly=feature.geometry,ring=poly.type==='MultiPolygon'?poly.coordinates[0]?.[0]:poly.coordinates[0];
+      if(!ring?.length)continue;
+      const xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
+      const [x,y]=xy([(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]);
+      put(x,y,feature.properties.NAME.replace(/ County$/,' Co.'),size*.78,'county-label');
+    }
+    for(const [name,lon,lat] of [['ARKANSAS',-92.4,34.45],['LOUISIANA',-92.25,31.1],['ALABAMA',-87.1,33.1],['TENNESSEE',-89.6,35.17],['GULF OF MEXICO',-88.25,30.02]])put(...xy([lon,lat]),name,size*.8,'state-label');
+  }
+  // WMS frames are specific to both the viewport and product. A freshly
+  // selected legend never sits above cached imagery from another station.
+  let productResult=null;
+  function onProduct(product) {
+    if(!product&&!productResult)return;
+    const before=productResult?.data;
+    productResult=product?{data:product,fetchedAt:new Date().toISOString(),stale:false}:null;
+    if(product?.layer!==before?.layer||product?.station!==before?.station||product?.wms!==before?.wms){
+      ++radarGeneration;state.frames=[];state.frame=0;state.radarAt=null;
+      $('radar-images').replaceChildren();$('radar-time').textContent='Awaiting scan';$('radar-timeline').max='0';
+      $('radar-product').textContent=product?[product.station,product.label,product.units].filter(Boolean).join(' · '):'NOAA · Base reflectivity';
+      $('reflectivity-scale').hidden=!!product;
+      $('station-scale').hidden=!product;
+      $('station-caption').textContent=product?.caption||'';
+      const legend=$('station-legend');
+      legend.hidden=true;
+      if(product?.legendUrl){
+        legend.alt=product.label+' legend ('+product.units+')';
+        legend.onload=()=>{if(legend.src===product.legendUrl)legend.hidden=false;};
+        legend.onerror=()=>{legend.hidden=true;};
+        legend.src=product.legendUrl;
+      }else legend.removeAttribute('src');
+      document.body.classList.toggle('station-product',!!product);
+      setPlayback(true);
+    }
+    if(!product&&!radarMetadata)void refreshRadar();
+    void loadRadarScene();
+  }
+  function applyExtent(view) {
+    radarView=view;
+    $('radar-map').setAttribute('viewBox',[view.x,view.y,view.width,view.height].join(' '));
+    $('radar-map').setAttribute('aria-label',view.name+' Mississippi radar with county boundaries and available warning polygons');
+    $('radar-title').textContent=view.name.toUpperCase()+' RADAR';
+    renderLabels();
+  }
+  function installFrames(view,frames,result){
+    const wasPaused=!state.radarPlaying&&!state.followLatest?state.frames[state.frame]?.stamp:null;
+    applyExtent(view);state.frames=frames;
+    const previous=frames.findIndex(f=>f.stamp===wasPaused);
+    state.frame=previous<0?frames.length-1:previous;
+    state.radarAt=result.fetchedAt;
+    state.radarFailed=result.stale||frames.at(-1).stamp!==result.data.times.at(-1);
+    $('radar-images').replaceChildren(...frames.map(f=>svg('image',{href:f.url,x:view.x,y:view.y,width:view.width,height:view.height,opacity:'.9',visibility:'hidden',preserveAspectRatio:'none'})));
+    $('radar-timeline').max=String(frames.length-1);
+    showFrame();
   }
   function radarURL(data,stamp,view) {
     const url=new URL(data.wms);url.search=new URLSearchParams({service:'WMS',version:'1.1.1',request:'GetMap',layers:data.layer,styles:'',format:'image/png',transparent:'true',srs:'EPSG:3857',bbox:view.bbox.join(','),width:String(view.pixels[0]),height:String(view.pixels[1]),time:stamp});return url.href;
@@ -121,26 +297,37 @@
   });}
   function scheduleRadarTour(){
     clearTimeout(radarTourTimer);
-    if(radarChoice==='tour'&&mainScene==='radar')radarTourTimer=setTimeout(()=>{const index=radarScenes.findIndex(s=>s.id===radarScene);radarScene=radarScenes[(index+1)%radarScenes.length].id;loadRadarScene();},radarSeconds*1000);
+    if(!reviewing()&&radarChoice==='tour'&&mainScene==='radar')radarTourTimer=setTimeout(()=>{const index=radarScenes.findIndex(s=>s.id===radarScene);radarScene=radarScenes[(index+1)%radarScenes.length].id;loadRadarScene();},radarSeconds*1000);
   }
   async function loadRadarScene(){
-    if(!radarMetadata)return;
-    const generation=++radarGeneration,scene=radarScenes.find(s=>s.id===radarScene)||radarScenes[0];
-    const rect=$('radar-map').getBoundingClientRect(),view=R.view(scene,Math.round(rect.width/rect.height*100)/100),result=radarMetadata;
+    const generation=++radarGeneration,scene=requestedScene();
+    if(!scene)return;
+    const view=R.view(scene,actualSize()),result=productResult||radarMetadata;
+    // An alert lock must never leave the previous storm's radar under a new caption.
+    if(!radarView||(reviewing()||radarView.id==='focus')&&radarView.key!==view.key){
+      state.frames=[];state.frame=0;state.radarAt=null;
+      $('radar-images').replaceChildren();$('radar-time').textContent='Awaiting scan';
+      $('radar-timeline').max='0';applyExtent(view);
+    }
+    if(!result){radarLoading=false;renderHealth();return;}
     radarLoading=true;radarSceneFailed=false;clearTimeout(radarTourTimer);renderHealth();
-    // Six scans span the advertised loop, including the newest. Only the current view is retained.
-    const times=[...new Set(Array.from({length:Math.min(6,result.data.times.length)},(_,i)=>result.data.times[Math.round(i*(result.data.times.length-1)/Math.max(1,Math.min(6,result.data.times.length)-1))]))];
+    const count=Math.min(6,result.data.times.length);
+    const times=[...new Set(Array.from({length:count},(_,i)=>result.data.times[Math.round(i*(result.data.times.length-1)/Math.max(1,count-1))]))].reverse();
     try{
+      // Start with the newest imagery. Keep the existing loop while refreshing.
       const frames=[];
-      for(let i=0;i<times.length;i+=3){const settled=await Promise.allSettled(times.slice(i,i+3).map(t=>{const old=radarView?.key===view.key&&state.frames.find(f=>f.stamp===t);return old?Promise.resolve(old):preloadFrame(result.data,t,view);}));if(generation!==radarGeneration)return;for(const r of settled)if(r.status==='fulfilled')frames.push(r.value);}
+      for(let i=0;i<times.length;i+=3){
+        const settled=await Promise.allSettled(times.slice(i,i+3).map(t=>{
+          const old=radarView?.key===view.key&&state.frames.find(f=>f.stamp===t);
+          return old?Promise.resolve(old):preloadFrame(result.data,t,view);
+        }));
+        if(generation!==radarGeneration)return;
+        for(const r of settled)if(r.status==='fulfilled')frames.unshift(r.value);
+        if(!state.frames.length&&frames.length&&i===0){installFrames(view,frames.slice(),result);renderHealth();}
+      }
       if(!frames.length)throw new Error('No radar images loaded');
-      radarView=view;state.frames=frames;state.frame=frames.length-1;state.radarAt=result.fetchedAt;state.radarFailed=result.stale||frames.at(-1).stamp!==result.data.times.at(-1);
-      $('radar-map').setAttribute('viewBox',`${view.x} ${view.y} ${view.width} ${view.height}`);
-      $('radar-map').setAttribute('aria-label',`${view.name} Mississippi radar with county boundaries and available warning polygons`);
-      $('radar-title').textContent=`${view.name.toUpperCase()} RADAR`;
-      $('radar-images').replaceChildren(...frames.map(f=>svg('image',{href:f.url,x:view.x,y:view.y,width:view.width,height:view.height,opacity:'.85',visibility:'hidden',preserveAspectRatio:'none'})));
-      $('radar-timeline').max=String(frames.length-1);renderLabels();showFrame();
-    }catch{radarSceneFailed=true;if(!state.frames.length)state.radarFailed=true;}
+      installFrames(view,frames,result);
+    }catch{if(generation===radarGeneration){radarSceneFailed=true;state.radarFailed=true;}}
     finally{if(generation===radarGeneration){radarLoading=false;renderHealth();scheduleRadarTour();}}
   }
   let refreshingRadar=false;
@@ -148,63 +335,98 @@
     if(refreshingRadar)return;refreshingRadar=true;
     try {const result=await api('radar');
       radarMetadata=result;
+      if(productResult)return;
       if(result.data.times.at(-1)===state.frames.at(-1)?.stamp){state.radarAt=result.fetchedAt;state.radarFailed=result.stale;if(radarSceneFailed)await loadRadarScene();return;}
       await loadRadarScene();
-    }catch{state.radarFailed=true;}finally{refreshingRadar=false;renderHealth();}
+    }catch{if(!productResult)state.radarFailed=true;}finally{refreshingRadar=false;renderHealth();}
   }
   function showFrame() {
     const frame=state.frames[state.frame];if(!frame)return;
     [...$('radar-images').children].forEach((el,i)=>el.setAttribute('visibility',i===state.frame?'visible':'hidden'));
     $('radar-timeline').value=state.frame;$('radar-time').textContent=time(frame.stamp);
   }
-  function alertsStale(){return !state.alertsAt||state.alertsFailed||age(state.alertsAt)>150000;}
+  function alertsStale(){return !state.alertsAt||state.alertsFailed||age(state.alertsAt)>150000||age(state.alertsAt)<-60000;}
   let spotlight=0;
+  let refreshingAlerts=false;
   async function refreshAlerts(){
+    if(refreshingAlerts)return;refreshingAlerts=true;
     try{
       const result=await api('alerts'),previousTop=M.spotlightAlerts(state.alerts)[0]?.id;
       state.alerts=M.activeAlerts(result.data);
       const top=M.spotlightAlerts(state.alerts)[0];
       if(top?.id!==previousTop){spotlight=0;featurePages.warnings=0;}
-      state.alertsAt=result.fetchedAt;state.alertsFailed=result.stale;
-      if(showMode==='auto'&&!result.stale&&top&&M.priority(top)<=1&&top.id!==previousTop){showIndex=0;setMainScene('warnings');}
-    }catch{state.alertsFailed=true;}
+      state.alertsAt=result.fetchedAt;state.alertsFailed=!!result.stale||!Number.isFinite(Date.parse(result.fetchedAt));
+      if(!studio&&showMode==='auto'&&!result.stale&&top&&M.priority(top)<=3&&top.id!==previousTop){showIndex=0;setMainScene('warnings');}
+    }catch{state.alertsFailed=true;}finally{refreshingAlerts=false;}
     renderAlerts();renderAlertMap();renderHealth();if(['warnings','watches'].includes(mainScene))renderFeature();
   }
   function renderAlerts(){
-    state.alerts=M.activeAlerts(state.alerts);const stale=alertsStale(),featured=M.spotlightAlerts(state.alerts),alert=featured[spotlight%Math.max(1,featured.length)];
+    state.alerts=M.activeAlerts(state.alerts);syncStudio();const stale=alertsStale(),featured=M.spotlightAlerts(state.alerts),alert=featured[spotlight%Math.max(1,featured.length)];
     $('alert-count').textContent=state.alertsAt?String(state.alerts.length):'—';
     $('alert-status').textContent=`${stale?'DELAYED · ':''}${state.alertsAt?`Checked ${time(state.alertsAt)}`:'NWS alert feed unavailable'}`;
     const spot=$('alert-spotlight');
-    if(alert){spot.style.borderColor=M.alertColor(alert);spot.innerHTML=`<strong>${stale?'LAST RECEIVED · ':''}${esc(alert.event)}</strong><p>${esc(alert.areaDesc)}</p><span class="expires">Until ${esc(expiry(alert.ends||alert.expires))} · ${spotlight%featured.length+1} of ${featured.length} priority alerts</span>`;}
+    if(alert){spot.style.borderColor=M.alertColor(alert);spot.innerHTML=`<strong>${stale?'LAST RECEIVED · ':''}${esc(alert.event)}</strong><p>${esc(alert.areaDesc)}</p><span class="expires">${esc(endLabel(alert))} · ${spotlight%featured.length+1} of ${featured.length} priority alerts</span>`;}
     else{spot.style.borderColor=stale?'#ffc857':'#68d5b0';spot.textContent=stale?'Alert status unavailable. Check weather.gov for current warnings.':'No active NWS alerts for Mississippi.';}
-    const ticker=state.alerts.length?state.alerts.map(a=>`${a.event.toUpperCase()} — ${a.areaDesc} · Until ${expiry(a.ends||a.expires)}`).join('     •     '):'No active NWS alerts for Mississippi. Regional forecasts rotate automatically, from the Delta to the Coast.';
+    const ticker=state.alerts.length?state.alerts.map(a=>`${a.event.toUpperCase()} — ${a.areaDesc} · ${endLabel(a)}`).join('     •     '):'No active NWS alerts for Mississippi. Regional forecasts rotate automatically, from the Delta to the Coast.';
     const message=stale?`ALERT FEED DELAYED — Check weather.gov for current warnings. ${state.alerts.length?'Last received: '+ticker:''}`:ticker;
-    if($('ticker-text').textContent!==message){$('ticker-text').textContent=message;$('ticker-text').style.setProperty('--ticker-duration',`${Math.max(30,message.length/9)}s`);}
+    if($('ticker-text').dataset.message!==message){
+      const text=document.createElement('span');text.textContent=message;
+      const repeat=text.cloneNode(true);repeat.setAttribute('aria-hidden','true');
+      $('ticker-text').replaceChildren(text,repeat);$('ticker-text').dataset.message=message;$('ticker-text').style.setProperty('--ticker-duration',`${Math.max(30,message.length/9)}s`);}
     $('ticker-tag').textContent=stale?'FEED DELAYED':state.alerts.some(a=>/Warning/.test(a.event))?'WARNINGS':'NWS ALERTS';
     $('ticker-tag').style.background=stale?'#ffc857':state.alerts.some(a=>/Warning/.test(a.event))?'#ff8155':'';
     if($('alerts-dialog').open)renderAlertDetails();
   }
   function renderAlertMap(){
-    $('alert-shapes').replaceChildren();
-    // County outlines are only a broad affected-area fallback, not storm polygons.
-    for(const a of [...state.alerts].reverse()){
-      const geometries=a.geometry?[a.geometry]:state.countyFeatures.filter(f=>(a.geocode.SAME||[]).some(code=>String(code).slice(-5)===f.properties.GEOID)).map(f=>f.geometry);
-      for(const geometry of geometries){const el=svg('path',{d:geoPath(geometry),class:'alert-shape',fill:M.alertColor(a),stroke:M.alertColor(a),'stroke-dasharray':a.geometry?'none':'5 4'});el.append(svg('title',{},`${a.event}${a.geometry?'':' · affected county, not exact warning polygon'}`));$('alert-shapes').append(el);}
+    const g=$('alert-shapes');g.replaceChildren();
+    const highlighted=focusAlert();let broad=false,exact=false;
+    // Dashed county geometry never represents the precise warning polygon.
+    const ordered=[...state.alerts].reverse().sort((a,b)=>Number(a===highlighted)-Number(b===highlighted));
+    for(const a of ordered){
+      const shape=geoPath(a.geometry);
+      const ids=(a.same||a.geocode?.SAME||[]).map(code=>String(code).slice(-5));
+      const paths=shape?[shape]:state.countyFeatures.filter(f=>ids.includes(f.properties.GEOID)).map(f=>geoPath(f.geometry));
+      for(const path of paths){
+        if(!path)continue;
+        if(shape)exact=true;else broad=true;
+        const el=svg('path',{d:path,class:'alert-shape'+(a===highlighted?' selected-alert':''),fill:M.alertColor(a),stroke:M.alertColor(a),'fill-rule':'evenodd','stroke-dasharray':shape?'none':'7 5'});
+        el.append(svg('title',{},a.event+(shape?'':' · affected county only')));
+        if(studio&&!alertsStale()&&/Warning$/.test(a.event)){
+          el.classList.add('can-focus');
+          el.addEventListener('click',()=>{if(!alertsStale())studio.act('warning',a.id);});
+        }
+        g.append(el);
+      }
     }
-    $('alert-shapes').setAttribute('opacity',alertsStale()?'.4':'1');
+    g.setAttribute('opacity',alertsStale()?'.35':'1');
+    $('map-key').textContent=(alertsStale()?'ALERTS DELAYED':[
+      exact?'Solid · NWS polygon':'',broad?'Dashed · county':''].filter(Boolean).join('   /   '))||
+      (state.alerts.length?'No mapped areas':'NWS alerts');
   }
   function renderAlertDetails(){
     $('dialog-status').textContent=`National Weather Service · ${alertsStale()?'Feed delayed. Verify at weather.gov.':`Last checked ${time(state.alertsAt)}`}. Dashed map outlines show affected counties where no exact polygon was supplied.`;
-    $('alerts-list').innerHTML=state.alerts.length?state.alerts.map(a=>`<article class="alert-detail"><h3 style="color:${M.alertColor(a)}">${esc(a.event)}</h3><p>${esc(a.areaDesc)}</p><p>Issued ${esc(time(a.sent))} · Expires ${esc(time(a.ends||a.expires))}</p><strong>${esc(a.headline)}</strong><pre>${esc(a.description)}</pre>${a.instruction?`<pre class="instruction">${esc(a.instruction)}</pre>`:''}</article>`).join(''):`<p>${alertsStale()?'Alert status unavailable.':'No active NWS alerts for Mississippi.'}</p>`;
+    $('alerts-list').innerHTML=state.alerts.length?state.alerts.map(a=>`<article class="alert-detail"><h3 style="color:${M.alertColor(a)}">${esc(a.event)}</h3><p>${esc(a.areaDesc)}</p><p>Issued ${esc(time(a.sent))} · ${esc(endLabel(a))}</p><strong>${esc(a.headline)}</strong><pre>${esc(a.description)}</pre>${a.instruction?`<pre class="instruction">${esc(a.instruction)}</pre>`:''}</article>`).join(''):`<p>${alertsStale()?'Alert status unavailable.':'No active NWS alerts for Mississippi.'}</p>`;
   }
   function renderHealth(){
     const latest=state.frames.at(-1),radarOld=state.radarFailed||!latest||age(latest.stamp)>15*60000||age(state.radarAt)>5*60000;
-    $('radar-status').textContent=latest?`${radarOld?'DELAYED · ':''}Latest scan ${time(latest.stamp)}`:'Radar unavailable · retrying';$('radar-status').classList.toggle('stale',radarOld);
-    $('map-message').textContent=latest?`${radarOld?'Radar delayed · ':''}${state.radarPlaying?'Radar loop':'Paused'} · ${state.frames.length} frames${state.alerts.length?' · alerts outlined':''}`:'Radar unavailable · this map does not show current precipitation';
+    $('radar-status').textContent=latest?(radarOld?'DELAYED · ':'')+'Latest scan '+time(latest.stamp):radarLoading?'Loading NOAA radar…':'Radar unavailable · retrying';
+    $('radar-status').classList.toggle('stale',radarOld);
+    $('board').classList.toggle('radar-delayed',!!radarOld);
+    const news=[];
+    if(!latest)news.push(radarLoading?'Loading NOAA imagery':'Radar unavailable · no current imagery');
+    else if(age(latest.stamp)>30*60000)news.push('Radar imagery withheld · last scan over 30 minutes old');
+    else if(radarOld)news.push('Radar delayed');
+    else if(state.frames.length===1)news.push('Single scan');
+    if(!state.countyFeatures.length)news.push('County map pending');
+    if(focus?.alert&&!window.WXStudio.rings(focus.alert).length)news.push('No mapped alert area');
+    if(radarSceneFailed)news.push('View unavailable · retrying');
+    $('map-message').hidden=!news.length;
+    $('map-message').textContent=news.join(' · ');
     $('radar-images').setAttribute('opacity',latest&&age(latest.stamp)>30*60000?'0':radarOld?'.5':'1');
-    $('radar-tour-status').textContent=radarLoading?`LOADING ${radarScenes.find(s=>s.id===radarScene)?.name.toUpperCase()}…`:radarSceneFailed?'REGIONAL VIEW UNAVAILABLE · RETRYING':radarChoice==='tour'?`MS RADAR TOUR · ${radarScenes.findIndex(s=>s.id===radarView?.id)+1} / ${radarScenes.length}`:'MISSISSIPPI · FIXED RADAR VIEW';
-    const issues=[];if(alertsStale())issues.push('Alert feed delayed');if(radarOld)issues.push('Radar delayed');if(forecastStale(state.forecasts.get(selectedCity().id)))issues.push('Forecast delayed');
-    $('feed-health').textContent=issues.length?issues.join(' · '):'Official sources connected · NWS alerts / forecasts · NOAA radar';$('feed-health').classList.toggle('degraded',issues.length>0);
+    $('radar-tour-status').textContent=radarLoading&&latest&&requestedScene()?.id!==radarView?.id?'Loading '+requestedScene().name+'…':'';
+    const issues=[];if(alertsStale())issues.push('Alert feed delayed');if(radarOld)issues.push('Radar delayed');if(!focus?.alert&&forecastStale(state.forecasts.get(selectedCity().id)))issues.push('Forecast delayed');
+    $('feed-health').textContent=issues.length?issues.join(' · '):'National Weather Service  /  NOAA radar';
+    $('feed-health').classList.toggle('degraded',issues.length>0);
   }
   async function loadCameras(){try{const result=await getJSON('/.netlify/functions/weather-cameras');state.cameraList=result.cameras||[];if(mainScene==='camera')showCamera();}catch{state.cameraList=[];}}
   function sequence(){return M.showSequence(alertsStale()?[]:M.activeAlerts(state.alerts),params.get('cameras')!=='0'&&state.cameraList.length>0);}
@@ -226,10 +448,10 @@
       content.innerHTML=region.cities.map(id=>{const city=state.config.cities.find(c=>c.id===id),entry=state.forecasts.get(id),p=currentPeriods(entry)[0];return `<article class="feature-forecast"><div><h3>${esc(city.name)}</h3><span>${esc(p?.name||'Awaiting forecast')}</span></div><div class="feature-temperature"><b>${p?.temperature??'—'}°</b>${icon(p?.shortForecast,!p?.isDaytime)}</div><p>${esc(p?.shortForecast||'Forecast unavailable · retrying')}</p><small>${forecastStale(entry)?'DELAYED · ':''}Rain ${p?.probabilityOfPrecipitation?.value??'—'}% · Wind ${esc(p?.windSpeed||'—')} ${esc(p?.windDirection||'')}</small></article>`;}).join('');
       $('feature-note').textContent='Forecast temperatures · the seven-day outlook below follows the selected city';return;
     }
-    const warnings=mainScene==='warnings',current=M.activeAlerts(state.alerts),immediate=warnings&&current.some(a=>M.priority(a)<=1),all=current.filter(a=>warnings?(immediate?M.priority(a)<=1:/Warning/.test(a.event)):/Watch/.test(a.event)),stale=alertsStale(),pages=Math.max(1,Math.ceil(all.length/3)),page=featurePages[mainScene]%pages;
+    const warnings=mainScene==='warnings',current=M.activeAlerts(state.alerts),immediate=warnings&&current.some(a=>M.priority(a)<=3),all=current.filter(a=>warnings?(immediate?M.priority(a)<=3:/Warning/.test(a.event)):/Watch/.test(a.event)),stale=alertsStale(),pages=Math.max(1,Math.ceil(all.length/3)),page=featurePages[mainScene]%pages;
     $('feature-title').textContent=`${immediate?'PRIORITY WARNINGS':warnings?'WARNINGS':'WATCHES'} ACROSS MISSISSIPPI`;$('feature-source').textContent=stale?'NWS FEED DELAYED':`${all.length} ACTIVE · NATIONAL WEATHER SERVICE`;
     content.className='feature-content feature-alerts';
-    content.innerHTML=all.length?all.slice(page*3,page*3+3).map(a=>`<article class="feature-alert" style="--alert-color:${M.alertColor(a)}"><div><h3>${esc(a.event)}</h3><span>Until ${esc(expiry(a.ends||a.expires))}</span></div><p>${esc(a.areaDesc)}</p><small>${esc(a.headline||a.instruction||'Follow National Weather Service instructions for your location.')}</small></article>`).join(''):`<div class="feature-empty"><span>${stale?'STATUS UNAVAILABLE':`NO ACTIVE ${warnings?'WARNINGS':'WATCHES'}`}</span><h3>${stale?'Check weather.gov for current alerts.':`No active NWS ${warnings?'warnings':'watches'} for Mississippi.`}</h3><p>${warnings?'Warnings mean hazardous weather is occurring or imminent.':'Watches mean conditions are favorable for hazardous weather.'}</p></div>`;
+    content.innerHTML=all.length?all.slice(page*3,page*3+3).map(a=>`<article class="feature-alert" style="--alert-color:${M.alertColor(a)}"><div><h3>${esc(a.event)}</h3><span>${esc(endLabel(a))}</span></div><p>${esc(a.areaDesc)}</p><small>${esc(a.headline||a.instruction||'Follow National Weather Service instructions for your location.')}</small></article>`).join(''):`<div class="feature-empty"><span>${stale?'STATUS UNAVAILABLE':`NO ACTIVE ${warnings?'WARNINGS':'WATCHES'}`}</span><h3>${stale?'Check weather.gov for current alerts.':`No active NWS ${warnings?'warnings':'watches'} for Mississippi.`}</h3><p>${warnings?'Warnings mean hazardous weather is occurring or imminent.':'Watches mean conditions are favorable for hazardous weather.'}</p></div>`;
     $('feature-note').textContent=`${stale?'LAST RECEIVED DATA · ':''}${state.alertsAt?'Checked '+time(state.alertsAt):'Waiting for NWS'} · ${pages>1?`Page ${page+1} of ${pages} · `:''}Full affected areas continue in the ticker`;
   }
   function showCamera(){
@@ -253,24 +475,51 @@
     try{state.config=await getJSON('/weather/config.json');}catch{$('feed-health').textContent='Weather configuration unavailable. Reload to retry.';return;}
     radarScenes=R.scenes(state.config);if(radarChoice!=='tour'&&!radarScenes.some(s=>s.id===radarChoice))radarChoice='tour';radarScene=radarChoice==='tour'?'statewide':radarChoice;
     $('radar-view').innerHTML='<option value="tour">Automatic statewide + regional tour</option>'+radarScenes.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');$('radar-view').value=radarChoice;
-    $('radar-view').onchange=event=>{radarChoice=event.target.value;radarScene=radarChoice==='tour'?'statewide':radarChoice;loadRadarScene();};
-    $('show-mode').value=showMode;$('show-mode').onchange=event=>{showMode=event.target.value;showIndex=0;setMainScene(showMode==='auto'?sequence()[0]:showMode);};
-    let resizeTimer;new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(radarMetadata)loadRadarScene();},500);}).observe($('radar-map'));
+    homeRadar=radarChoice;
+    $('radar-view').onchange=event=>{
+      const choice=event.target.value;
+      if(reviewing())studio.act('auto');
+      if(reviewing())return;
+      homeRadar=radarChoice=choice;radarScene=choice==='tour'?'statewide':choice;
+      $('radar-view').value=choice;loadRadarScene();
+    };
+    $('show-mode').value=showMode;
+    $('show-mode').onchange=event=>{
+      const next=event.target.value;
+      if(next==='radar'&&studio)return studio.act('radar');
+      if(studio&&(reviewing()||next==='auto'))studio.act('auto');
+      if(reviewing()){$('show-mode').value='radar';return;}
+      panelChoice=showMode=next;$('show-mode').value=next;
+      showIndex=0;setMainScene(showMode==='auto'?sequence()[0]:showMode);
+    };
+    let resizeTimer;new ResizeObserver(()=>{renderWarning();clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if((productResult||radarMetadata)&&radarView?.key!==R.view(requestedScene(),actualSize()).key)loadRadarScene();},500);}).observe($('radar-map'));
     $('regions').innerHTML=state.config.regions.map(r=>`<button type="button" data-region="${r.id}">${r.short}</button>`).join('');
     $('city-select').innerHTML=state.config.cities.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
     $('regions').addEventListener('click',event=>{const region=state.config.regions.find(r=>r.id===event.target.dataset.region);if(region)selectCity(region.cities[0],true);});
     $('city-select').addEventListener('change',event=>selectCity(event.target.value,true));
-    $('rotation-toggle').onclick=()=>{state.rotation=!state.rotation;renderRotation();};
+    $('rotation-toggle').onclick=()=>{if(reviewing())return studio.act('auto');state.rotation=!state.rotation;renderRotation();};
     $('next-city').onclick=()=>selectCity(state.config.cities[(state.cityIndex+1)%state.config.cities.length].id,true);
-    $('radar-play').onclick=()=>{state.radarPlaying=!state.radarPlaying;$('radar-play').textContent=state.radarPlaying?'Ⅱ':'▶';$('radar-play').setAttribute('aria-label',state.radarPlaying?'Pause radar animation':'Play radar animation');renderHealth();};
-    $('radar-timeline').oninput=event=>{state.frame=Number(event.target.value);state.radarPlaying=false;$('radar-play').textContent='▶';$('radar-play').setAttribute('aria-label','Play radar animation');showFrame();renderHealth();};
-    $('latest-radar').onclick=()=>{state.frame=Math.max(0,state.frames.length-1);showFrame();};
+    $('radar-play').onclick=()=>playback('play');
+    $('radar-timeline').oninput=event=>{state.followLatest=false;state.frame=Number(event.target.value);setPlayback(false);showFrame();};
+    $('latest-radar').onclick=()=>playback('latest');
     $('alerts-open').onclick=()=>{renderAlertDetails();$('alerts-dialog').showModal();};$('alerts-close').onclick=()=>$('alerts-dialog').close();
     selectCity(state.config.cities.some(c=>c.id===params.get('city'))?params.get('city'):'jackson');renderRotation();
-    loadMap();refreshRadar();refreshAlerts();loadCameras();setMainScene(showMode==='auto'?'radar':showMode);
-    setInterval(()=>{if(state.rotation)selectCity(state.config.cities[(state.cityIndex+1)%state.config.cities.length].id);},seconds*1000);
+    loadMap();setMainScene(showMode==='auto'?'radar':showMode);
+    try{mountStudio();}catch(error){console.error('Weather presenter unavailable',error);studio=null;}
+    if(!radarView)applyExtent(R.view(requestedScene(),actualSize()));
+    refreshRadar();refreshAlerts();loadCameras();
+    setInterval(()=>{if(state.rotation&&!reviewing())selectCity(state.config.cities[(state.cityIndex+1)%state.config.cities.length].id);},seconds*1000);
     setInterval(()=>{if(mainScene==='radar'&&state.radarPlaying&&state.frames.length){state.frame=(state.frame+1)%state.frames.length;showFrame();}},900);
-    setInterval(refreshAlerts,60000);setInterval(refreshRadar,120000);
+    setInterval(refreshAlerts,30000);
+    let lastStale=alertsStale();
+    setInterval(()=>{
+      const stale=alertsStale();
+      if(lastStale!==stale||M.activeAlerts(state.alerts).length!==state.alerts.length){
+        lastStale=stale;renderAlerts();renderAlertMap();renderHealth();
+        if(['warnings','watches'].includes(mainScene))renderFeature();
+      }
+    },1000);
+    setInterval(refreshRadar,120000);
     setInterval(()=>{for(const id of selectedRegion().cities)loadForecast(id);},60000);
     setInterval(()=>{spotlight++;renderAlerts();renderAlertMap();renderHealth();renderForecast();},12000);
     setInterval(()=>{if(['warnings','watches'].includes(mainScene)){featurePages[mainScene]++;renderFeature();}},8000);

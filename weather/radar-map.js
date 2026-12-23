@@ -8,6 +8,12 @@
   const units = (ymax - ymin) / 680;
   const origin = [center - units * 500, ymax];
   const xy = coordinates => { const [x, y] = merc(coordinates); return [(x - origin[0]) / units, (origin[1] - y) / units]; };
+  function geographicBounds(view) {
+    if (!view) return null;
+    const [w,s,e,n] = view.bbox, degrees = 180 / 20037508.34;
+    const lat = m => Math.atan(Math.sinh(m * degrees * Math.PI / 180)) * 180 / Math.PI;
+    return [w * degrees, lat(s), e * degrees, lat(n)];
+  }
   function scenes(config) {
     return [{id:'statewide', name:'Statewide', bounds:[-91.7,29.75,-88.05,35.3]}, ...config.regions.map(region => {
       const cities = config.cities.filter(c => region.cities.includes(c.id));
@@ -21,7 +27,7 @@
     const height = Math.max(bottom-top, (right-left)/aspect), width = height*aspect;
     const x = (left+right-width)/2, y = (top+bottom-height)/2;
     const bbox = [origin[0]+x*units, origin[1]-(y+height)*units, origin[0]+(x+width)*units, origin[1]-y*units];
-    return {...scene, x, y, width, height, bbox, key:`${scene.id}:${aspect.toFixed(2)}`, pixels:[1200,Math.round(1200/aspect)]};
+    return {...scene, x, y, width, height, bbox, key:`${scene.id}:${scene.bounds.join(",")}:${aspect.toFixed(2)}`, pixels:[1200,Math.round(1200/aspect)]};
   }
-  return {merc, xy, scenes, view};
+  return {merc, xy, scenes, view, geographicBounds};
 });

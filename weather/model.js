@@ -2,35 +2,86 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.WeatherModel = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const priorities = {'Tornado Warning':0,'Flash Flood Warning':1,'Hurricane Warning':2,'Storm Surge Warning':3,'Severe Thunderstorm Warning':4,'Tropical Storm Warning':5,'Tornado Watch':6,'Severe Thunderstorm Watch':7};
-  function priority(a) { return priorities[a.event] ?? (/Warning/.test(a.event) ? 8 : /Watch/.test(a.event) ? 9 : 10); }
-  function alertColor(a) { return /Tornado Warning/.test(a.event) ? '#ff4b67' : /Warning/.test(a.event) ? '#ff8155' : /Watch/.test(a.event) ? '#ffc857' : '#6bc9ff'; }
+  const priorities = new Map([
+    'Tornado Warning','Flash Flood Warning','Severe Thunderstorm Warning','Extreme Wind Warning',
+    'Hurricane Warning','Storm Surge Warning','Tropical Storm Warning'
+  ].map((event,i)=>[event,i]));
+  function priority(a) {
+    return priorities.get(a.event) ?? (/Warning$/.test(a.event) ? 7 :
+      a.event==='Tornado Watch' ? 8 : a.event==='Severe Thunderstorm Watch' ? 9 :
+      /Watch$/.test(a.event) ? 10 : 11);
+  }
+  // NWS CAP: expires retires a bulletin. Only ends gives the event's expected
+  // end time. An update may replace the bulletin while the hazard continues.
+  function alertEnd(a) {
+    return Number.isFinite(Date.parse(a.ends)) ? a.ends : null;
+  }
+  function isActiveAlert(a,now=Date.now()) {
+    return Date.parse(a.effective || a.sent)<=+now && Date.parse(a.expires)>+now &&
+      (a.ends==null || Date.parse(a.ends)>+now);
+  }
+  function msCounties(geocode) {
+    // Keep six-digit SAME strings, including any county subdivision prefix.
+    // A county UGC is usable as backup; forecast zone numbers are not FIPS.
+    const same=Array.isArray(geocode.SAME) ? geocode.SAME : [];
+    const codes=same.map(s=>String(s).padStart(6,'0')).filter(s=>/^\d28\d{3}$/.test(s));
+    for (const code of Array.isArray(geocode.UGC) ? geocode.UGC : []) {
+      if (/^MSC\d{3}$/.test(code) && !codes.some(s=>s.endsWith(code.slice(3)))) codes.push('028'+code.slice(3));
+    }
+    return [...new Set(codes)];
+  }
+  function alertGeometry(g) {
+    const polygon=rings=>Array.isArray(rings) && rings.length && rings.every(ring=>
+      Array.isArray(ring) && ring.length>=4 && ring.every(p=>Array.isArray(p) &&
+        Number.isFinite(p[0]) && Math.abs(p[0])<=180 && Number.isFinite(p[1]) && Math.abs(p[1])<=90));
+    if (g?.type==='Polygon' && polygon(g.coordinates)) return g;
+    if (g?.type==='MultiPolygon' && Array.isArray(g.coordinates) && g.coordinates.length && g.coordinates.every(polygon)) return g;
+    if (g?.type==='GeometryCollection' && Array.isArray(g.geometries) && g.geometries.length && g.geometries.every(alertGeometry)) return g;
+    return null;
+  }
+  function normalizeAlerts(data,now=Date.now()) {
+    if (!Array.isArray(data?.features)) throw Error('Invalid NWS alerts response');
+    const current=new Map();
+    for (const f of data.features) {
+      const p=f?.properties;
+      if (!p?.status) throw Error('Invalid NWS alert');
+      if (p.status!=='Actual' || p.messageType==='Cancel') continue;
+      const id=p.id || f.id || p['@id'];
+      if (!id || !p.event || !Number.isFinite(Date.parse(p.effective||p.sent)) ||
+          !Number.isFinite(Date.parse(p.expires)) || (p.ends!=null && !alertEnd(p))) {
+        throw Error('Invalid NWS alert metadata');
+      }
+      if (!isActiveAlert(p,now)) continue;
+      const geocode=p.geocode || {}, same=msCounties(geocode);
+      const references=Array.isArray(p.references) ? p.references : [];
+      const replaces=references.map(r=>String(r?.identifier || r?.['@id'] || '').split('/').pop()).filter(Boolean);
+      current.set(id,{
+        id,event:p.event,headline:p.headline,description:p.description,instruction:p.instruction,
+        areaDesc:p.areaDesc,severity:p.severity,sent:p.sent,effective:p.effective,
+        expires:p.expires,ends:alertEnd(p),geometry:alertGeometry(f.geometry),
+        same,geocode,affectedZones:p.affectedZones || [],replaces,url:p['@id'] || f.id
+      });
+    }
+    return [...current.values()].sort((a,b)=>priority(a)-priority(b) || Date.parse(b.sent)-Date.parse(a.sent));
+  }
+  function alertColor(a) {
+    return a.event==='Tornado Warning' ? '#ff4b67' : a.event==='Flash Flood Warning' ? '#3cdd97' :
+      a.event==='Severe Thunderstorm Warning' ? '#ffda42' : /Warning/.test(a.event) ? '#ff8155' :
+      /Watch/.test(a.event) ? '#ffc857' : '#6bc9ff';
+  }
   function spotlightAlerts(alerts) {
-    const immediate=alerts.filter(a=>priority(a)<=1);
-    const warnings=alerts.filter(a=>/Warning/.test(a.event));
-    const watches=alerts.filter(a=>/Watch/.test(a.event));
-    return immediate.length?immediate:warnings.length?warnings:watches.length?watches:alerts;
+    for (const level of [1,3,7,10]) {
+      const top=alerts.filter(a=>priority(a)<=level);
+      if (top.length) return top;
+    }
+    return alerts;
   }
   function showSequence(alerts, camerasEnabled=true) {
-    if (alerts.some(a=>priority(a)<=1)) return ['warnings','radar'];
+    if (alerts.some(a=>priority(a)<=3)) return ['warnings','radar'];
     return ['radar','warnings',...(camerasEnabled?['camera']:[]),'radar','watches','forecast'];
   }
-  function normalizeAlerts(data, now = Date.now()) {
-    if (!Array.isArray(data.features)) throw new Error('Invalid NWS alerts response');
-    return data.features.filter(f => {
-      const p = f.properties || {};
-      const end = Math.min(Date.parse(p.expires) || Infinity, Date.parse(p.ends) || Infinity);
-      return p.status === 'Actual' && p.messageType !== 'Cancel' && end > now && (!p.effective || Date.parse(p.effective) <= now);
-    }).map(f => {const p = f.properties; return {
-      id: p.id || f.id, event: p.event, headline: p.headline, description: p.description,
-      instruction: p.instruction, areaDesc: p.areaDesc, severity: p.severity,
-      sent: p.sent, effective: p.effective, expires: p.expires, ends: p.ends,
-      geometry: f.geometry, geocode: p.geocode || {}, affectedZones: p.affectedZones || [],
-      url: p['@id'] || f.id
-    };}).sort((a,b) => priority(a)-priority(b) || Date.parse(b.sent)-Date.parse(a.sent));
-  }
-  function activeAlerts(alerts, now = Date.now()) {
-    return alerts.filter(a => Math.min(Date.parse(a.expires) || Infinity, Date.parse(a.ends) || Infinity) > now);
+  function activeAlerts(alerts, now=Date.now()) {
+    return alerts.filter(a=>isActiveAlert(a,now));
   }
   function parseRadarTimes(xml) {
     const value = xml.match(/<Dimension\b[^>]*name=["']time["'][^>]*>([^<]+)<\/Dimension>/i)?.[1];
@@ -69,5 +120,5 @@
     const matches = alerts.filter(a => (a.geocode?.SAME || []).some(s => String(s).slice(-5)===camera.countyFips) || (county && (a.areaDesc || '').split(';').some(area => area.trim().replace(/ County$/i,'').toLowerCase()===county)));
     return matches.length ? 100 - Math.min(...matches.map(priority)) : 0;
   }
-  return {priority,alertColor,spotlightAlerts,showSequence,normalizeAlerts,activeAlerts,parseRadarTimes,forecastDays,cameraScore};
+  return {priority,alertEnd,isActiveAlert,alertColor,spotlightAlerts,showSequence,normalizeAlerts,activeAlerts,parseRadarTimes,forecastDays,cameraScore};
 });
