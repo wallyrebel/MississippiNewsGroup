@@ -49,3 +49,10 @@ test('Station metadata uses exact observed scans and rejects stale, foreign and 
     layer('kgwx_boha',inst(-26))+layer('knqa_sr_bref',inst(-2))+'</Layer>','kgwx',t);
   assert.deepEqual(Object.keys(data),['sr_bvel']);assert.deepEqual(data.sr_bvel.times,[inst(-5),inst(-2)]);
 });
+
+test('Station choice follows coastal warnings, Tippah County and the Jackson metro',()=>{
+  const coastal=[-89.2,30.35,-89,30.6], tippah=studio.fit(studio.rings({same:['028139']}));
+  assert.equal(studio.nearest(coastal),'kmob');
+  assert.equal(studio.nearest(tippah),'knqa');
+  assert.equal(studio.nearest([-90.4,32.15,-90,32.46]),'kdgx');
+});

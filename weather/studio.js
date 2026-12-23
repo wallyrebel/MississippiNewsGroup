@@ -99,7 +99,17 @@
     }
     return {state,update,choose,all:()=>current,fresh:()=>fresh,refit:()=>notify()};
   }
-  const api={counties,rings,fit,controller,indexCounties,mount};
+  const stations=[
+    ['kgwx','Columbus AFB',-88.329,33.897],['knqa','Memphis',-89.873,35.345],
+    ['kdgx','Jackson',-89.984,32.28],['kmob','Mobile',-88.24,30.68],['khdc','Hammond',-90.407,30.52],
+    ['khtx','Huntsville',-86.084,34.93],['kbmx','Birmingham',-86.77,33.17],
+    ['kshv','Shreveport',-93.84,32.45],['klzk','Little Rock',-92.26,34.84]
+  ];
+  function nearest(b=statewide){
+    const dist=([,,x,y])=>((x-(b[0]+b[2])/2)*.84)**2+(y-(b[1]+b[3])/2)**2;
+    return stations.slice().sort((a,b)=>dist(a)-dist(b))[0][0];
+  }
+  const api={nearest,counties,rings,fit,controller,indexCounties,mount};
   if (!browser) { module.exports=api;return; }
   root.WXStudio=api;
   const styleURL=new URL('studio.css',document.currentScript.src);
@@ -112,7 +122,7 @@
     const fromOrigin=location.origin+channel;
     const ua=document.createElement('div');
     ua.id='wx-studio';
-    document.documentElement.append(ua);
+    document.body.append(ua);
     const shadow=ua.attachShadow({mode:'open'});
     const css=document.createElement('link');css.rel='stylesheet';css.href=styleURL.href;
     const panel=document.createElement('aside');
@@ -176,7 +186,15 @@
         if(productMenu.value!=='mosaic')mosaic();
         if(tool)changeTool('');
       }
+      // Never carry a distant site's blank image over to a new warning area.
+      // A manual station selection deliberately stays fixed across map moves.
+      const retune=s.bbox && targetSite && !siteMenu.value && nearest(s.bbox)!==targetSite;
+      if(retune){
+        ++loadSerial;
+        if(liveProduct){liveProduct=null;onProduct(null);}
+      }
       onChange(s);
+      if(retune)void productChange();
       paint();
     });
     function note(text) {
@@ -193,6 +211,7 @@
         (active?' · '+active.event:s.bbox?' · '+s.label:'');
       if(get('status').textContent!==summary)get('status').textContent=summary;
       for(const b of panel.querySelectorAll('[data-cmd]')){
+        if(b.hasAttribute('data-id'))continue;
         const cmd=b.dataset.cmd;
         if(['auto','warning','radar','pan','pen','wide'].includes(cmd))
           b.setAttribute('aria-pressed',String(cmd===s.mode||cmd===tool||(cmd==='wide'&&wide)));
@@ -317,25 +336,14 @@
       sr_bref:['Site reflectivity','dBZ','Base reflectivity · dBZ'],
       boha:['1-hour rain','in','One-hour precipitation estimate · in']
     };
-    const stations=[
-      ['kgwx','Columbus AFB',-88.329,33.897],['knqa','Memphis',-89.873,35.345],
-      ['kdgx','Jackson',-89.984,32.28],['kmob','Mobile',-88.24,30.68],['khdc','Hammond',-90.407,30.52],
-      ['khtx','Huntsville',-86.084,34.93],['kbmx','Birmingham',-86.77,33.17],
-      ['kshv','Shreveport',-93.84,32.45],['klzk','Little Rock',-92.26,34.84]
-    ];
     const siteMenu=get('station'),productMenu=get('product');
     const stationStatus=get('productstatus');
-    let liveProduct=null,loadSerial=0;
+    let liveProduct=null,loadSerial=0,targetSite='';
     for(const [id,location] of stations){
       const opt=document.createElement('option');opt.value=id;opt.textContent=id.toUpperCase()+' · '+location;siteMenu.append(opt);
     }
-    function nearest(){
-      const b=getBounds()||statewide;
-      const dist=([,,x,y])=>((x-(b[0]+b[2])/2)*.84)**2+(y-(b[1]+b[3])/2)**2;
-      return stations.slice().sort((a,b)=>dist(a)-dist(b))[0][0];
-    }
     function mosaic(msg=''){
-      loadSerial++;productMenu.value='mosaic';
+      loadSerial++;targetSite='';productMenu.value='mosaic';
       const active=liveProduct;
       liveProduct=null;stationStatus.textContent=msg;
       if(active){resetInk();onProduct(null);}
@@ -345,7 +353,8 @@
       if(!products[kind])return mosaic();
       hold();
       const token=++loadSerial;
-      const site=siteMenu.value||nearest();
+      const site=siteMenu.value||nearest(desk.state().bbox||getBounds()||statewide);
+      targetSite=site;
       const endpoint=name==='RCTV19'?'/api/weather-station':'/.netlify/functions/weather-station';
       const wms='https://opengeo.ncep.noaa.gov/geoserver/'+site+'/ows';
       stationStatus.textContent='Checking '+site.toUpperCase()+' scans…';
@@ -379,7 +388,12 @@
         case 'mosaic':mosaic();break;
         case 'velocity':if(onProduct){productMenu.value=productMenu.value==='sr_bvel'?'mosaic':'sr_bvel';void productChange();}break;
         case 'auto':changeTool('');desk.choose('auto');get('county').value='';break;
-        case 'warning':case 'next':case 'prev':case 'radar':{
+        case 'radar':{
+          const s=desk.state();
+          desk.choose('radar',s.bbox?{bbox:s.bbox,label:s.alert?'Local radar':s.label}:null);
+          break;
+        }
+        case 'warning':case 'next':case 'prev':{
           const s=desk.choose(cmd,arg);
           if(s.reason) note(s.reason);else get('county').value='';
           break;
