@@ -108,3 +108,14 @@ test('expired or delayed warning input cannot trigger a new takeover',async()=>{
   assert.equal(c.body.classList.contains('warning-focus'),false);
   assert.equal(c.el('ticker-tag').textContent,'FEED DELAYED');
 });
+
+test('a county hold uses a nearby forecast and restores the original city afterward',async()=>{
+  const c=await preview(), hold={label:'Tippah County',bbox:Studio.fit(Studio.rings({same:['028139']}))};
+  c.desk.choose('radar',hold);await tick();
+  assert.equal(c.el('city-name').textContent,'Ripley');
+  c.desk.choose('auto');await tick();
+  assert.equal(c.el('city-name').textContent,'Jackson');
+  const fixed=await preview('?city=tupelo');
+  fixed.desk.choose('radar',hold);await tick();
+  assert.equal(fixed.el('city-name').textContent,'Tupelo');
+});

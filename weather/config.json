@@ -1,6 +1,6 @@
 {
   "regions": [
-    {"id":"north","name":"North Mississippi","short":"North","cities":["southaven","oxford","tupelo","corinth"]},
+    {"id":"north","name":"North Mississippi","short":"North","cities":["southaven","oxford","tupelo","corinth","ripley"]},
     {"id":"delta","name":"The Delta","short":"Delta","cities":["clarksdale","cleveland","greenville","greenwood"]},
     {"id":"central","name":"Central Mississippi","short":"Central","cities":["jackson","vicksburg","kosciusko"]},
     {"id":"east","name":"East Mississippi","short":"East","cities":["starkville","columbus","meridian"]},
@@ -13,6 +13,7 @@
     {"id":"oxford","name":"Oxford","lat":34.3665,"lon":-89.5192,"county":"Lafayette"},
     {"id":"tupelo","name":"Tupelo","lat":34.2576,"lon":-88.7034,"county":"Lee"},
     {"id":"corinth","name":"Corinth","lat":34.9343,"lon":-88.5223,"county":"Alcorn"},
+    {"id":"ripley","name":"Ripley","lat":34.729,"lon":-88.95,"county":"Tippah"},
     {"id":"clarksdale","name":"Clarksdale","lat":34.2001,"lon":-90.5709,"county":"Coahoma"},
     {"id":"cleveland","name":"Cleveland","lat":33.744,"lon":-90.7248,"county":"Bolivar"},
     {"id":"greenville","name":"Greenville","lat":33.40898,"lon":-91.0598,"county":"Washington"},

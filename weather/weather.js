@@ -23,6 +23,7 @@
   const selectedCity=()=>state.config.cities[state.cityIndex];
   const selectedRegion=()=>state.config.regions.find(r=>r.cities.includes(selectedCity().id));
   let studio, focus=null, heldScene=null, previousRotation=true, activeBefore=null;
+  let previousCity=null;
   let panelChoice=showMode, homeRadar=radarChoice;
   const reviewing=()=>Boolean(focus);
   const requestedScene=()=>heldScene||radarScenes.find(s=>s.id===radarScene)||radarScenes[0];
@@ -38,6 +39,19 @@
     if(isHeld&&!wasHeld){previousRotation=state.rotation;activeBefore=radarView||requestedScene();}
     if(snap.commanded)panelChoice='auto';
     focus=isHeld?snap:null;
+    // Keep the forecast next to a county hold local. Leave a requested city
+    // alone and restore the previous forecast on return to the automatic show.
+    if(!params.has('city') && snap.mode==='radar' && snap.bbox && / County$/i.test(snap.label)){
+      const [w,s,e,n]=snap.bbox;
+      const distance=c=>((c.lon-(e+w)/2)*.84)**2+(c.lat-(n+s)/2)**2;
+      const nearby=state.config.cities.slice().sort((a,b)=>distance(a)-distance(b))[0];
+      if(nearby && nearby.id!==selectedCity().id){
+        previousCity=previousCity||selectedCity().id;
+        selectCity(nearby.id);
+      }
+    }else if(!isHeld && previousCity){
+      selectCity(previousCity);previousCity=null;
+    }
     state.rotation=isHeld?false:wasHeld?previousRotation:state.rotation;
     renderRotation();
     document.body.classList.toggle('studio-hold',isHeld);
@@ -172,7 +186,7 @@
     $('outlook-note').textContent=stale?'Forecast delayed / unavailable · highs / lows °F':'NWS highs / lows °F · rain: day/night maximum';
   }
   function renderRegion() {
-    $('region-cities').innerHTML=selectedRegion().cities.filter(id=>id!==selectedCity().id).map(id=>{
+    $('region-cities').innerHTML=selectedRegion().cities.filter(id=>id!==selectedCity().id).slice(0,broadcast?3:Infinity).map(id=>{
       const city=state.config.cities.find(c=>c.id===id),entry=state.forecasts.get(id),p=currentPeriods(entry)[0];
       return `<div class="region-row"><span class="row-name">${esc(city.name)}</span><small>${entry&&forecastStale(entry)?'Delayed':esc(p?.shortForecast||'Loading…')}</small><span class="row-temp">${p?.temperature??'—'}°</span></div>`;
     }).join('');
@@ -226,7 +240,7 @@
       ['Holly Springs',34.7673,-89.4675],['Pontotoc',34.2658,-88.9996]
     ];
     const cities=[...state.config.cities];
-    if(height<360)for(const [name,lat,lon] of northeast)cities.push({name,lat,lon});
+    if(height<360)for(const [name,lat,lon] of northeast)if(!cities.some(c=>c.name===name))cities.push({name,lat,lon});
     const selected=selectedCity().id;
     cities.sort((a,b)=>Number(b.id===selected)-Number(a.id===selected));
     for(const city of cities){
@@ -309,7 +323,7 @@
       $('radar-images').replaceChildren();$('radar-time').textContent='Awaiting scan';
       $('radar-timeline').max='0';applyExtent(view);
     }
-    if(!result){radarLoading=false;renderHealth();return;}
+    if(!result){radarLoading=refreshingRadar&&!state.radarFailed;renderHealth();return;}
     radarLoading=true;radarSceneFailed=false;clearTimeout(radarTourTimer);renderHealth();
     const count=Math.min(6,result.data.times.length);
     const times=[...new Set(Array.from({length:count},(_,i)=>result.data.times[Math.round(i*(result.data.times.length-1)/Math.max(1,count-1))]))].reverse();
@@ -338,7 +352,7 @@
       if(productResult)return;
       if(result.data.times.at(-1)===state.frames.at(-1)?.stamp){state.radarAt=result.fetchedAt;state.radarFailed=result.stale;if(radarSceneFailed)await loadRadarScene();return;}
       await loadRadarScene();
-    }catch{if(!productResult)state.radarFailed=true;}finally{refreshingRadar=false;renderHealth();}
+    }catch{if(!productResult)state.radarFailed=true;}finally{refreshingRadar=false;if(!radarMetadata&&!productResult)radarLoading=false;renderHealth();}
   }
   function showFrame() {
     const frame=state.frames[state.frame];if(!frame)return;
@@ -399,7 +413,7 @@
       }
     }
     g.setAttribute('opacity',alertsStale()?'.35':'1');
-    $('map-key').textContent=(alertsStale()?'ALERTS DELAYED':[
+    $('map-key').textContent=(alertsStale()?(!state.alertsAt&&!state.alertsFailed?'CHECKING ALERTS':'ALERTS DELAYED'):[
       exact?'Solid · NWS polygon':'',broad?'Dashed · county':''].filter(Boolean).join('   /   '))||
       (state.alerts.length?'No mapped areas':'NWS alerts');
   }
@@ -424,6 +438,7 @@
     $('map-message').textContent=news.join(' · ');
     $('radar-images').setAttribute('opacity',latest&&age(latest.stamp)>30*60000?'0':radarOld?'.5':'1');
     $('radar-tour-status').textContent=radarLoading&&latest&&requestedScene()?.id!==radarView?.id?'Loading '+requestedScene().name+'…':'';
+    if(!state.alertsAt&&!state.alertsFailed){$('feed-health').textContent='Checking official weather sources…';return;}
     const issues=[];if(alertsStale())issues.push('Alert feed delayed');if(radarOld)issues.push('Radar delayed');if(!focus?.alert&&forecastStale(state.forecasts.get(selectedCity().id)))issues.push('Forecast delayed');
     $('feed-health').textContent=issues.length?issues.join(' · '):'National Weather Service  /  NOAA radar';
     $('feed-health').classList.toggle('degraded',issues.length>0);

@@ -31,8 +31,8 @@ test('camera priority matches exact county / SAME codes, not similarly named cou
  assert.equal(M.cameraScore({county:'Jackson'},[{event:'Warning',areaDesc:'Jacksonville; Harrison'}]),0);
  assert.ok(M.cameraScore({county:'Harrison'},[{event:'Tropical Storm Warning',areaDesc:'Hancock; Harrison; Jackson'}])>0);
 });
-test('24 cities are all assigned to exactly one north-to-coast region',()=>{
- assert.equal(config.cities.length,24);const ids=config.regions.flatMap(r=>r.cities);assert.equal(new Set(ids).size,24);assert.deepEqual([...ids].sort(),config.cities.map(c=>c.id).sort());
+test('25 cities are all assigned to exactly one north-to-coast region',()=>{
+ assert.equal(config.cities.length,25);const ids=config.regions.flatMap(r=>r.cities);assert.equal(new Set(ids).size,25);assert.deepEqual([...ids].sort(),config.cities.map(c=>c.id).sort());
 });
 test('regional radar fits every city and WMS pixels align with Mercator overlays',()=>{
  const R=require('../weather/radar-map');

@@ -27,7 +27,7 @@ Open [the broadcast with controls](https://mississippinewsgroup.com/weather/live
 1. Use **Move controls to separate window** in a desktop browser and capture only the original weather window. The companion controls that window directly. An independently opened page has its own controls and show.
 2. For a vMix Web Browser input, give the input keyboard focus. If pop-ups are unavailable, use the shortcuts below. The controls panel appears on the output whenever it is open. Press **H** to hide it before going live.
 3. Select an alert by name. Confirm the event, areas, time, and latest radar scan. Read the selected NWS bulletin in the controls as needed. The output shows an excerpt and keeps the ticker active. Announce warnings using the official text.
-4. Use **R** to stay on the current map without following a warning, or choose a county. Radar and alert updates continue. Choose **A** after presenting to return to the automatic show. If an urgent warning remains active, automatic coverage will continue to show it.
+4. Use **R** to stay on the current map without following a warning, or choose a county. County selection uses the closest of the configured forecast cities unless a city was specified in the URL. Radar and alert updates continue. Choose **A** after presenting to return to the automatic show. If an urgent warning remains active, automatic coverage will continue to show it.
 
 | Key | Action |
 | --- | --- |
@@ -77,9 +77,9 @@ Example: `/weather/live?city=biloxi&seconds=24`. Selecting a region/city on the 
 
 ## Coverage and behavior
 
-24 forecast points are grouped into seven regions, in geographic rotation order:
+25 forecast points are grouped into seven regions, in geographic rotation order:
 
-- **North:** Southaven, Oxford, Tupelo, Corinth.
+- **North:** Southaven, Oxford, Tupelo, Corinth, Ripley.
 - **Delta:** Clarksdale, Cleveland, Greenville, Greenwood.
 - **Central:** Jackson, Vicksburg, Kosciusko.
 - **East:** Starkville, Columbus, Meridian.
@@ -112,19 +112,10 @@ In-process caches coalesce duplicate requests. A stale fallback preserves its or
 
 NWS and NOAA are free public sources with rate limits and no uptime guarantee. Netlify function requests, bandwidth and radar traffic still count toward hosting and provider limits. The browser refreshes while the input is running. Keep the production computer awake and vMix running to continue streaming.
 
-## Deploy on the existing website
-
-1. Review and merge the weather branch into the production branch connected to this Netlify site, or deploy it as a preview first.
-2. Keep the existing repository-root publish directory and `netlify/functions` function directory. The existing esbuild bundler includes the imported JSON files and shared model.
-3. Verify `/weather`, `/weather/live`, `/.netlify/functions/weather-data?kind=alerts`, `/.netlify/functions/weather-station?site=kgwx` and `/.netlify/functions/weather-cameras` on the deployed URL.
-4. Test the deployed broadcast URL in the actual vMix installation at 1920×1080 before using it on air.
-
-The existing home page gains a Weather navigation link. No changes to existing RSS/advertising functions or domain/DNS settings are required. No production deployment or Netlify account access is implied by a local preview.
-
 ## Checks
 
 - `npm run test:weather` — deterministic alert filtering, priority, expiry, radar time parsing, forecast date handling, cache fallback/coalescing, source allowlisting camera configuration checks, presenter transitions, map alignment and station product changes.
-- `node scripts/check-weather-live.js` — opt-in network check of NOAA radar, NWS alerts and all 24 forecast locations.
+- `node scripts/check-weather-live.js` — opt-in network check of NOAA radar, NWS alerts and all 25 forecast locations.
 - Browser QA at 1920×1080, mobile width, region/city navigation, alert dialog, radar controls and occasional cameras.
 
 ## Verified source references
@@ -135,5 +126,3 @@ The existing home page gains a Weather navigation link. No changes to existing R
 - [MDOT public traffic map](https://www.mdottraffic.com/default.aspx?showMain=true): source camera viewers are included per camera in the catalog. [Developer information](https://www.mdottraffic.com/api.html) describes conditional alerts API access.
 - [vMix Web Browser input guide](https://www.vmix.com/help28/WebBrowser.html): URL, explicit pixel dimensions and Chromium browser inputs.
 - [User-supplied visual guide](https://www.youtube.com/watch?v=XJM9_uSJRIw): reviewed the Mississippi LIVE Weather Network livestream layout, using the radar/sidebar/seven-day/ticker composition as inspiration with MNG branding and independently obtained official data.
-
-Hosting verification (October 9, 2026): `www.mississippinewsgroup.com` has a CNAME to `msnewsgroup.netlify.app`; the domain uses `ns1.bluehost.com` / `ns2.bluehost.com` nameservers. Live responses include `Server: Netlify`, `Cache-Status: Netlify Edge`, and `X-Nf-Request-Id`. No evidence of Cloudflare hosting was found. The public `app.js` matched this repository after whitespace normalization. The canonical domain, MNG assets and Netlify configuration also match. The signed-in Netlify project dashboard confirms this GitHub repository, production branch `main` at `8f1df8b`, and successful deploy previews for pull request #1.
