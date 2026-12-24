@@ -5,6 +5,24 @@
     <link>https://oxfordmsnews.com/</link>
     <description>Local reporting records with original sources for Oxford and Lafayette County.</description>
     <item>
+      <title>Drought covers 28.04% of Lafayette County, down from 100% four weeks ago</title>
+      <link>https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28071&amp;startdate=11/24/2026&amp;enddate=12/22/2026&amp;statisticsType=1</link>
+      <pubDate>Thu, 24 Dec 2026 19:18:45 GMT</pubDate>
+      <description>Newsroom copy:
+Drought covered 28.04% of Lafayette County on the map the U.S. Drought Monitor released Thursday, Dec. 24, 2026. The entire county was in drought on Nov. 24 and Dec. 1.
+All of the remaining drought in the county was moderate. The Dec. 22 map marked the second straight week without severe drought in Lafayette County.
+The biggest change came between Dec. 8 and Dec. 15, when the share in drought fell from 75.89% to 28.04%. That figure held steady in the latest report.
+Another 47.88% of the county was abnormally dry, one step below moderate drought. The remaining 24.08% was outside all dry categories.
+Statewide, 78.38% of Mississippi was in moderate drought or worse. The percentages measure area. The map reflects conditions through Tuesday morning, before any rain that fell Wednesday.
+Newsroom excerpt:
+The U.S. Drought Monitor shows no severe drought in Lafayette County for the second straight week. Nearly a quarter of the county is outside all dry categories.
+Reporting notes:
+U.S. Drought Monitor. Mississippi map dated Tuesday, Dec. 22, 2026, valid Tuesday morning at 7 a.m. Eastern, released Thursday, Dec. 24, 2026. Wednesday rainfall after the cutoff is excluded. The map and data measure area, not population. Official county file, FIPS 28071, Lafayette County, Mississippi, cumulative drought categories. Moderate drought or worse covered 100% of the county on Nov. 24, four weeks before Dec. 22, and 100% on Dec. 1. On Dec. 8 moderate or worse covered 75.89%, including 27.76% severe. The biggest weekly change was Dec. 8 to Dec. 15. Dec. 15 and Dec. 22 both list 28.04% moderate drought or worse and zero severe, extreme or exceptional drought. No severe drought for a second straight week. Drought coverage held steady. All the drought remaining is moderate. Dec. 22 abnormally dry or worse is 75.92%. Subtract the 28.04% in drought to obtain 47.88% abnormally dry only, the category one step below moderate. The remaining 24.08%, nearly a quarter of the county, is outside all dry categories. The state table gives 78.38% of Mississippi in moderate drought or worse on Dec. 22. Supporting records: Lafayette County data https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28071&amp;startdate=11/24/2026&amp;enddate=12/22/2026&amp;statisticsType=1 . Mississippi map https://droughtmonitor.unl.edu/data/png/20261222/20261222_ms_text.png . State table https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28&amp;startdate=12/15/2026&amp;enddate=12/22/2026&amp;statisticsType=1 . Area definitions https://droughtmonitor.unl.edu/About/AbouttheData/StatisticsExplanation.aspx .</description>
+      <guid isPermaLink="false">lafayette-county-drought-four-weeks-dec22-2026</guid>
+      <source url="https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28071&amp;startdate=11/24/2026&amp;enddate=12/22/2026&amp;statisticsType=1">U.S. Drought Monitor</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/lafayette-county-drought-four-weeks-dec22-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Oxford’s Nhari Jones takes second at Rossview as Lauren Morris and Terri Tallie place third</title>
       <link>https://www.usawmembership.com/usaw_results/22721/results</link>
       <pubDate>Wed, 23 Dec 2026 19:26:34 GMT</pubDate>
