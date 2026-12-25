@@ -5,6 +5,15 @@
     <link>https://www.tva.com/learn/stem-awards</link>
     <description>Verified local entries from the TVA STEM classroom award roster.</description>
     <item>
+      <title>Tupelo’s rain chances rise from 5% at 6 p.m. Saturday to 81% at midnight</title>
+      <link>https://api.weather.gov/products/377a7f22-2baf-42e7-8e7e-3b227c18afc7</link>
+      <pubDate>Fri, 25 Dec 2026 19:00:12 GMT</pubDate>
+      <description>Tupelo’s best chance of weekend rain comes around midnight Saturday night, according to the National Weather Service’s Christmas Day forecast. At 6 p.m. Saturday, Dec. 26, the hourly chance is just 5%. At midnight it reaches 81%. The forecast calls for a sunny Saturday with a high near 55. Showers could move in after 9 p.m. The chance of rain is 25% at 9 p.m., 53% at 10 p.m. and 33% at 11 p.m. All times are Central. For the night as a whole, forecasters put the chance of rain at 80% and expect a tenth to a quarter of an inch. That is down from a quarter to a half inch in Thursday’s forecast. In a Friday afternoon update, the Memphis forecast office cited limited moisture ahead of a cold front. Rain chances remain at 73% at 2 a.m. Sunday, Dec. 27, before dropping to 11% by 6 a.m. The weather service expects a partly sunny Sunday with a high near 55. Supporting records: National Weather Service discussion issued at 12:31 p.m. Central on Dec. 25 https://api.weather.gov/products/377a7f22-2baf-42e7-8e7e-3b227c18afc7 . Tupelo hourly forecast https://api.weather.gov/gridpoints/MEG/93,29/forecast/hourly . Tupelo weekend forecast https://api.weather.gov/gridpoints/MEG/93,29/forecast .</description>
+      <guid isPermaLink="false">tupelo-overnight-showers-dec25-2026</guid>
+      <source url="https://api.weather.gov/products/377a7f22-2baf-42e7-8e7e-3b227c18afc7">National Weather Service in Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/tupelo-overnight-showers-dec25-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>All of Lee County in drought for 12 straight weeks, longest stretch since early 2024</title>
       <link>https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28081&amp;startdate=12/01/2020&amp;enddate=12/22/2026&amp;statisticsType=1</link>
       <pubDate>Fri, 25 Dec 2026 04:20:24 GMT</pubDate>
