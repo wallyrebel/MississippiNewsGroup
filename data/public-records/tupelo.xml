@@ -5,6 +5,15 @@
     <link>https://www.tva.com/learn/stem-awards</link>
     <description>Verified local entries from the TVA STEM classroom award roster.</description>
     <item>
+      <title>All of Lee County in drought for 12 straight weeks, longest stretch since early 2024</title>
+      <link>https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28081&amp;startdate=12/01/2020&amp;enddate=12/22/2026&amp;statisticsType=1</link>
+      <pubDate>Fri, 25 Dec 2026 04:20:24 GMT</pubDate>
+      <description>For the 12th straight week, drought covers all of Lee County, including Tupelo. The U.S. Drought Monitor map released Thursday, Dec. 24, 2026, shows conditions as of Dec. 22. A Tupelo News review of the monitor’s weekly figures found that this is the longest run of countywide drought since an 18-week stretch from Oct. 3, 2023, through Jan. 30, 2024. The current stretch began on the Oct. 6 map, when the share of Lee County in at least moderate drought reached 100%, up from 66.64% on Sept. 29. On Dec. 23 last year, only 0.25% of the county was in drought. The drought has eased in severity this month. On Dec. 1, all of Lee County was in at least severe drought, with 65.35% in extreme drought or worse. On Dec. 22, severe drought covered 21.28% of the county, the same as a week earlier. The remaining 78.72% was in moderate drought. No part of Lee County was in extreme or exceptional drought. Supporting records: Weekly Lee County area percentages https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28081&amp;startdate=12/01/2020&amp;enddate=12/22/2026&amp;statisticsType=1 . Mississippi drought classifications and release date https://droughtmonitor.unl.edu/CurrentMap/StateDroughtMonitor.aspx?MS . How the weekly maps work https://droughtmonitor.unl.edu/About/WhatistheUSDM.aspx .</description>
+      <guid isPermaLink="false">lee-county-twelve-weeks-drought-dec24-2026</guid>
+      <source url="https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28081&amp;startdate=12/01/2020&amp;enddate=12/22/2026&amp;statisticsType=1">U.S. Drought Monitor</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/lee-county-twelve-weeks-drought-dec24-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Tupelo could hit freezing at 8 p.m. Christmas Eve, with rain likely for Saturday night travel</title>
       <link>https://api.weather.gov/products/491daee8-b355-488d-b704-2972b439f6c2</link>
       <pubDate>Thu, 24 Dec 2026 19:10:25 GMT</pubDate>
