@@ -5,6 +5,15 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>New Albany rain forecast drops to a tenth to a quarter of an inch for Saturday night</title>
+      <link>https://api.weather.gov/products/377a7f22-2baf-42e7-8e7e-3b227c18afc7</link>
+      <pubDate>Fri, 25 Dec 2026 19:00:11 GMT</pubDate>
+      <description>New Albany still has a 90% chance of rain Saturday night, Dec. 26, but the National Weather Service has lowered its forecast for how much will fall. Friday’s forecast puts the total between a tenth and a quarter of an inch, down from a quarter to a half inch on Christmas Eve. In a 12:31 p.m. discussion on Christmas Day, the Memphis forecast office said moisture will be shallow as a cold front passes through the region. Saturday afternoon looks dry in New Albany, with a high near 56. For anyone heading home that evening, the local hourly forecast puts the chance of rain at 8% at 6 p.m., 39% at 9 p.m. and 71% at 10 p.m. The highest hourly chance is 89% at 1 a.m. Sunday, Dec. 27. By 6 a.m. Sunday the rain chance falls to 6%. Forecasters expect a partly sunny day with a high near 54 and winds from the west-northwest at 5 to 15 mph. All times are Central. Supporting records: National Weather Service discussion issued at 12:31 p.m. Central on Dec. 25 https://api.weather.gov/products/377a7f22-2baf-42e7-8e7e-3b227c18afc7 . New Albany hourly forecast https://api.weather.gov/gridpoints/MEG/81,39/forecast/hourly . New Albany weekend forecast https://api.weather.gov/gridpoints/MEG/81,39/forecast .</description>
+      <guid isPermaLink="false">new-albany-weekend-frontal-rain-dec25-2026</guid>
+      <source url="https://api.weather.gov/products/377a7f22-2baf-42e7-8e7e-3b227c18afc7">National Weather Service in Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/new-albany-weekend-frontal-rain-dec25-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Union County heads into Christmas with drought for first time since 2023</title>
       <link>https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28145&amp;startdate=11/24/2026&amp;enddate=12/22/2026&amp;statisticsType=1</link>
       <pubDate>Thu, 24 Dec 2026 19:36:47 GMT</pubDate>
