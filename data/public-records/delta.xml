@@ -5,6 +5,15 @@
     <link>https://mississippideltareport.com/</link>
     <description>Local reporting from public records with links to original sources in the Mississippi Delta.</description>
     <item>
+      <title>Saturday rain chances peak an hour later in Greenwood than in Greenville and Cleveland</title>
+      <link>https://api.weather.gov/products/1d88545f-52fa-4a4b-bca6-f5c24e5fb2b1</link>
+      <pubDate>Fri, 25 Dec 2026 19:00:13 GMT</pubDate>
+      <description>The National Weather Service forecasts the highest hourly chance of rain at 10 p.m. Saturday, Dec. 26, in Greenville and Cleveland and at 11 p.m. in Greenwood. The Jackson office’s Christmas Day forecast calls for a tenth to a quarter of an inch of rain Saturday night in each city. At 10 p.m. the chance of rain reaches 78% in Cleveland and 59% in Greenville. An hour later those figures drop to 28% and 19%, respectively. Southwest winds could gust to 30 mph Saturday night in both cities. Greenwood’s rain chance rises from 31% at 10 p.m. to 74% at 11 p.m. At midnight the forecast gives Greenwood a 46% chance of showers, compared with 21% in Cleveland and 15% in Greenville. By 2 a.m. Sunday, Dec. 27, the hourly chance falls to 6% in Greenwood and zero in Cleveland and Greenville. These percentages describe individual hours in Central time. They do not specify exactly when showers will begin or end. Supporting records: National Weather Service Jackson discussion issued Dec. 25 at 12:08 p.m. https://api.weather.gov/products/1d88545f-52fa-4a4b-bca6-f5c24e5fb2b1 . Greenville hourly forecast https://api.weather.gov/gridpoints/JAN/42,111/forecast/hourly . Greenville extended forecast https://api.weather.gov/gridpoints/JAN/42,111/forecast . Cleveland hourly forecast https://api.weather.gov/gridpoints/JAN/54,126/forecast/hourly . Cleveland extended forecast https://api.weather.gov/gridpoints/JAN/54,126/forecast . Greenwood hourly forecast https://api.weather.gov/gridpoints/JAN/74,116/forecast/hourly . Greenwood extended forecast https://api.weather.gov/gridpoints/JAN/74,116/forecast .</description>
+      <guid isPermaLink="false">delta-showers-west-east-dec25-2026</guid>
+      <source url="https://api.weather.gov/products/1d88545f-52fa-4a4b-bca6-f5c24e5fb2b1">National Weather Service in Jackson</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/delta-showers-west-east-dec25-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Greenwood could freeze hours before Greenville and Cleveland on Christmas Eve</title>
       <link>https://api.weather.gov/products/b59ad879-0593-479d-9410-7cab8174f1c2</link>
       <pubDate>Thu, 24 Dec 2026 19:15:57 GMT</pubDate>
