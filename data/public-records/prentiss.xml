@@ -5,6 +5,15 @@
     <link>https://prentissnews.com/</link>
     <description>Verified public records for Prentiss County, Mississippi, with the original authority identified on each item.</description>
     <item>
+      <title>Booneville rain chances shift later, with the highest odds at 1 and 2 a.m. Sunday</title>
+      <link>https://api.weather.gov/products/377a7f22-2baf-42e7-8e7e-3b227c18afc7</link>
+      <pubDate>Fri, 25 Dec 2026 19:00:10 GMT</pubDate>
+      <description>The National Weather Service puts Booneville’s chance of rain at just 3% at 6 p.m. Saturday, Dec. 26. In its Christmas Day update, the highest hourly probabilities come well after dark, reaching 95% at both 1 and 2 a.m. Sunday. Booneville should have a mostly sunny Saturday with a high near 55. The forecast published Friday afternoon shows a 35% chance of showers at 9 p.m., 62% at 10 p.m. and 34% at 11 p.m. At midnight that figure jumps to 94%. Even with a 100% chance of precipitation for Saturday night as a whole, the weather service expects only a tenth to a quarter of an inch in Booneville. Memphis forecasters say the layer of moisture will be shallow as a cold front moves through. By 3 a.m. Sunday, Dec. 27, the hourly rain chance drops to 33%. The forecast allows for a few showers before noon, with less than a tenth of an inch of additional rain possible. Sunday’s high should be near 53. All times are Central. Supporting records: National Weather Service discussion issued at 12:31 p.m. Central on Dec. 25 https://api.weather.gov/products/377a7f22-2baf-42e7-8e7e-3b227c18afc7 . Booneville hourly forecast https://api.weather.gov/gridpoints/MEG/97,47/forecast/hourly . Booneville weekend forecast https://api.weather.gov/gridpoints/MEG/97,47/forecast .</description>
+      <guid isPermaLink="false">booneville-weekend-rain-dec25-2026</guid>
+      <source url="https://api.weather.gov/products/377a7f22-2baf-42e7-8e7e-3b227c18afc7">National Weather Service in Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/booneville-weekend-rain-dec25-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Booneville forecast puts temperatures at freezing by 7 p.m. and back above 32 by 9 a.m. Christmas</title>
       <link>https://api.weather.gov/products/491daee8-b355-488d-b704-2972b439f6c2</link>
       <pubDate>Thu, 24 Dec 2026 19:07:52 GMT</pubDate>
