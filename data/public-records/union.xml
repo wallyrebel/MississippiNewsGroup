@@ -5,6 +5,24 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>New Albany could see fog at 30 degrees Tuesday before a 28-degree start Wednesday</title>
+      <link>https://api.weather.gov/products/1ec5f69f-9c3e-469c-a0bf-d8c2c3992c3d</link>
+      <pubDate>Sun, 27 Dec 2026 19:03:14 GMT</pubDate>
+      <description>New Albany could see fog on three straight mornings this week, but the temperature during those early hours is expected to drop from just above freezing Monday to 28 degrees Wednesday. The National Weather Service’s Sunday afternoon hourly forecast puts New Albany at 33 degrees with patchy fog at 7 a.m. Monday. Patchy fog remains in the outlook at 9 a.m., when the temperature is forecast to reach 39 degrees. Areas of fog could return after 8 p.m. Monday. At 1 a.m. Tuesday the temperature is forecast at 32 degrees. By 7 a.m., it could be 30 with patchy fog. The forecast changes to mostly sunny and 33 degrees at 8 a.m. Wednesday’s forecast shows areas of fog at 5 a.m. and a temperature of 28 degrees. The temperature is expected to stay at 28 at 6 a.m. before climbing to 33 at 8 a.m. The Weather Service advises drivers to slow down and use low beams if visibility drops. New Albany’s afternoon high is expected to reach 52 degrees Wednesday and 62 on New Year’s Day. Supporting records: Sunday weather discussion for the Mid-South https://api.weather.gov/products/1ec5f69f-9c3e-469c-a0bf-d8c2c3992c3d . New Albany hourly temperatures and fog https://api.weather.gov/gridpoints/MEG/81,39/forecast/hourly . Seven-day forecast for New Albany https://api.weather.gov/gridpoints/MEG/81,39/forecast . National Weather Service driving guidance https://www.weather.gov/safety/fog-driving .</description>
+      <guid isPermaLink="false">new-albany-tuesday-fog-temperatures-dec27-2026</guid>
+      <source url="https://api.weather.gov/products/1ec5f69f-9c3e-469c-a0bf-d8c2c3992c3d">National Weather Service in Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/new-albany-tuesday-fog-temperatures-dec27-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
+      <title>Union County ties for fifth-lowest jobless rate in Mississippi at 2.8%</title>
+      <link>https://www.mdes.ms.gov/sites/mdes2026/files/files/LMI%20PDFs/labormarketdata.pdf</link>
+      <pubDate>Sun, 27 Dec 2026 19:01:43 GMT</pubDate>
+      <description>Only four Mississippi counties had a lower unemployment rate than Union County in November. Union tied with Madison, Scott and Tallahatchie counties at 2.8%, down from 3.1% in October. An estimated 12,508 Union County residents had work in November, an increase of 81 over the revised October count. The number of unemployed residents fell by 31, from 393 to 362, according to the Mississippi Department of Employment Security. Those changes increased the county’s labor force by 50 in one month, to 12,870. That total includes employed and unemployed residents age 16 and older. The labor force remained smaller than it was a year earlier. In November 2025, the county had 12,779 employed residents and 389 unemployed, for a total of 13,168. The unemployment rate then was 3%. The preliminary November 2026 figures put Union County six-tenths of a percentage point below the state’s unadjusted rate of 3.4%. Jones, Lafayette, Rankin and Webster counties shared the lowest rate at 2.6%. Supporting records: November 2026 labor force tables and county rankings https://www.mdes.ms.gov/sites/mdes2026/files/files/LMI%20PDFs/labormarketdata.pdf . Labor market publications https://www.mdes.ms.gov/labor-market-information-publications .</description>
+      <guid isPermaLink="false">union-county-jobless-rate-november-dec27-2026</guid>
+      <source url="https://www.mdes.ms.gov/sites/mdes2026/files/files/LMI%20PDFs/labormarketdata.pdf">Mississippi Department of Employment Security</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/union-county-jobless-rate-november-dec27-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Union County taxable income grew $23.1 million while gross state tax rose by $40,238</title>
       <link>https://www.dor.ms.gov/general-information</link>
       <pubDate>Sat, 26 Dec 2026 19:05:05 GMT</pubDate>
