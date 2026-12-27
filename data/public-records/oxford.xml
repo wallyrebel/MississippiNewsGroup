@@ -5,6 +5,42 @@
     <link>https://oxfordmsnews.com/</link>
     <description>Local reporting records with original sources for Oxford and Lafayette County.</description>
     <item>
+      <title>Oxford forecast puts fog and freezing temperatures together at 7 a.m. Monday and Tuesday</title>
+      <link>https://api.weather.gov/products/1ec5f69f-9c3e-469c-a0bf-d8c2c3992c3d</link>
+      <pubDate>Sun, 27 Dec 2026 19:03:47 GMT</pubDate>
+      <description>Newsroom copy:
+Oxford could see patchy fog at 7 a.m. on two mornings this week, with temperatures at 32 degrees Monday, Dec. 28, and 31 Tuesday, Dec. 29, according to the National Weather Service in Memphis.
+In its Sunday, Dec. 27, 2026, discussion, the Weather Service said light winds over wet ground could help fog form overnight. They do not expect dense fog Monday morning. The hourly forecast for Oxford shows patchy fog from 5 to 9 a.m. Monday, with the temperature rising to 38 degrees by 9.
+Tuesday’s forecast has a longer stretch at or below freezing. The hourly readings hold at 32 degrees from 4 through 6 a.m., dip to 31 at 7 and rise to 33 at 8. Fog could linger through 8 a.m.
+The coldest morning is expected Wednesday, Dec. 30. Oxford could see fog at 5 a.m. with a temperature of 29 degrees. By 8 a.m. the forecast calls for mostly sunny skies and 33 degrees.
+The Weather Service advises drivers who encounter fog to use low beams, slow down and leave extra room behind the next vehicle.
+Newsroom excerpt:
+Oxford could see patchy fog near freezing early Monday and Tuesday. Wednesday morning is expected to be colder at 29 degrees.
+Reporting notes:
+National Weather Service in Memphis Sunday Dec. 27, 2026 late morning discussion, wet ground after rain plus light overnight winds favor early fog, dense fog not anticipated Monday morning. Oxford local hourly forecast updated 12:26 p.m. Central, times local. Patchy fog in Oxford Monday Dec. 28 each hour 5 a.m. to 9 a.m., temperatures 32, 33, 32, 34, 38 degrees respectively. Monday at 7 a.m. 32 degrees, at freezing. Tuesday Dec. 29 areas of fog at 4 a.m. with 32 degrees, 5 and 6 a.m. patchy fog also 32. At 7 a.m. 31 degrees with patchy fog, 8 a.m. 33 degrees with patchy fog, 9 a.m. sunny. Longer run at or below freezing than Monday. Wednesday Dec. 30 coldest of these three mornings. Fog at 5 a.m. with 29 degrees, 8 a.m. mostly sunny with 33. National Weather Service advises slower speeds, low beams and more following distance when driving in fog. Sunday weather discussion for the Mid-South https://api.weather.gov/products/1ec5f69f-9c3e-469c-a0bf-d8c2c3992c3d Oxford hourly temperatures and fog https://api.weather.gov/gridpoints/MEG/63,33/forecast/hourly Seven-day forecast for Oxford https://api.weather.gov/gridpoints/MEG/63,33/forecast National Weather Service driving guidance https://www.weather.gov/safety/fog-driving</description>
+      <guid isPermaLink="false">oxford-morning-fog-at-freezing-dec27-2026</guid>
+      <source url="https://api.weather.gov/products/1ec5f69f-9c3e-469c-a0bf-d8c2c3992c3d">National Weather Service in Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/oxford-morning-fog-at-freezing-dec27-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
+      <title>Lafayette County ties for lowest unemployment rate in Mississippi as Oxford falls to 2.3%</title>
+      <link>https://www.mdes.ms.gov/sites/mdes2026/files/files/LMI%20PDFs/labormarketdata.pdf</link>
+      <pubDate>Sun, 27 Dec 2026 19:01:47 GMT</pubDate>
+      <description>Newsroom copy:
+Lafayette County was one of four Mississippi counties with an unemployment rate of 2.6% in November, the lowest in the state. Within the city of Oxford, the rate fell to 2.3%.
+The Mississippi Department of Employment Security estimates that 29,932 Lafayette County residents had work in November, up 212 from October. The number of unemployed residents dropped by 112, from 902 to 790.
+Those two changes left the county with 100 more people in the labor force. The November total reached 30,722, including both employed and unemployed residents.
+In Oxford, the number of residents with work rose from 14,371 to 14,473. The city had 346 unemployed residents in November, down from 380 in October. Its rate fell from 2.6%.
+Jones, Rankin and Webster counties shared the lowest rate with Lafayette. The comparable statewide rate was 3.4%. The November figures are preliminary and the local counts reflect where people live, regardless of where they work.
+Newsroom excerpt:
+The county had 212 more residents working and 112 fewer unemployed in November than in October.
+Reporting notes:
+Mississippi Department of Employment Security, Mississippi Labor Market Data for November 2026. County rankings show four counties at the state minimum of 2.6% each, Lafayette County, Jones County, Rankin County and Webster County. Mississippi statewide unadjusted rate 3.4%. Residence basis, age 16 and older, not employer location. November data preliminary, October revised. Lafayette County labor force, employment and unemployment in November were 30,722, 29,932 and 790. In October 30,622, 29,720 and 902, rate 2.9%. Net changes plus 100, plus 212 and minus 112 people. City of Oxford rate 2.3% in November and 2.6% in October. Residents employed 14,473 and unemployed 346 in November against 14,371 and 380 in October. County totals include Oxford. November 2026 labor force tables and county rankings https://www.mdes.ms.gov/sites/mdes2026/files/files/LMI%20PDFs/labormarketdata.pdf Labor market publications https://www.mdes.ms.gov/labor-market-information-publications</description>
+      <guid isPermaLink="false">lafayette-oxford-november-unemployment-dec27-2026</guid>
+      <source url="https://www.mdes.ms.gov/sites/mdes2026/files/files/LMI%20PDFs/labormarketdata.pdf">Mississippi Department of Employment Security</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/lafayette-oxford-november-unemployment-dec27-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>MHSAA schedules two Class 7A regional powerlifting meets in Oxford for 2027</title>
       <link>https://www.misshsaa.com/2026/07/15/2027-powerlifting-dates-and-sites/</link>
       <pubDate>Sun, 27 Dec 2026 04:00:38 GMT</pubDate>
