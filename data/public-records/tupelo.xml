@@ -5,6 +5,24 @@
     <link>https://www.tva.com/learn/stem-awards</link>
     <description>Verified local entries from the TVA STEM classroom award roster.</description>
     <item>
+      <title>Tupelo’s forecast drops from four nights below freezing to two, with fog possible Tuesday</title>
+      <link>https://api.weather.gov/products/1ec5f69f-9c3e-469c-a0bf-d8c2c3992c3d</link>
+      <pubDate>Sun, 27 Dec 2026 19:03:13 GMT</pubDate>
+      <description>Tupelo is now expected to stay above freezing Sunday and Wednesday nights, leaving two nights with lows below 32 degrees in the National Weather Service forecast. Saturday’s outlook had called for four in a row. The Sunday forecast puts tonight’s low at 35 degrees, up from 30 in the earlier outlook. Wednesday night’s projected low has climbed from 30 to 34 degrees. At 7 a.m. Monday, Dec. 28, Tupelo could see patchy fog at 35 degrees. At the same hour Tuesday, the forecast calls for areas of fog at 30 degrees. Temperatures should climb above freezing by 8 a.m. Tuesday, though patchy fog could last until at least 9 a.m. The lowest reading comes Wednesday. The hourly forecast shows areas of fog and 29 degrees at 5 a.m., then mostly sunny skies at 33 degrees by 8 a.m. The Weather Service in Memphis expects a warming trend later in the week. Tupelo’s forecast high rises from 52 degrees Monday to 62 on New Year’s Day. Supporting records: Sunday weather discussion for the Mid-South https://api.weather.gov/products/1ec5f69f-9c3e-469c-a0bf-d8c2c3992c3d . Tupelo hourly temperatures and fog https://api.weather.gov/gridpoints/MEG/93,29/forecast/hourly . Seven-day forecast for Tupelo https://api.weather.gov/gridpoints/MEG/93,29/forecast . National Weather Service driving guidance https://www.weather.gov/safety/fog-driving . Tupelo News coverage of Saturday forecast https://newstupelo.com/tupelo-news/tupelo-forecast-to-see-four-nights-below-freezing/ .</description>
+      <guid isPermaLink="false">tupelo-two-freezes-tuesday-fog-dec27-2026</guid>
+      <source url="https://api.weather.gov/products/1ec5f69f-9c3e-469c-a0bf-d8c2c3992c3d">National Weather Service in Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/tupelo-two-freezes-tuesday-fog-dec27-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
+      <title>Tupelo had 177 more residents working in November, still 389 fewer than a year ago</title>
+      <link>https://www.mdes.ms.gov/sites/mdes2026/files/files/LMI%20PDFs/labormarketdata.pdf</link>
+      <pubDate>Sun, 27 Dec 2026 19:01:42 GMT</pubDate>
+      <description>The number of Tupelo residents with jobs rose from 16,630 in October to 16,807 in November. That gain of 177 left the city 389 short of the 17,196 residents who were working a year earlier. Tupelo’s unemployment rate fell from 3.5% to 3.3% over the month, according to preliminary November figures from the Mississippi Department of Employment Security. The city had 570 unemployed residents, down from 599 in October. The number of unemployed residents changed little over the full year. It stood at 573 in November 2025, when the city’s labor force was larger and the unemployment rate was 3.2%. The labor force shrank from 17,769 that month to 17,377 this November. Across Lee County, including Tupelo, the number of residents with work rose by 383 in a month to 36,281. The county unemployment rate fell from 3.4% to 3.2%. The state counts workers by place of residence. The figures include Tupelo residents who commute outside the city. Supporting records: November 2026 labor force tables and county rankings https://www.mdes.ms.gov/sites/mdes2026/files/files/LMI%20PDFs/labormarketdata.pdf . Labor market publications https://www.mdes.ms.gov/labor-market-information-publications .</description>
+      <guid isPermaLink="false">tupelo-lee-november-employment-dec27-2026</guid>
+      <source url="https://www.mdes.ms.gov/sites/mdes2026/files/files/LMI%20PDFs/labormarketdata.pdf">Mississippi Department of Employment Security</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/tupelo-lee-november-employment-dec27-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Tupelo faces four straight nights below freezing before New Year’s Eve warmup</title>
       <link>https://api.weather.gov/products/24577aeb-8810-4982-b829-094b55c3246c</link>
       <pubDate>Sat, 26 Dec 2026 19:07:14 GMT</pubDate>
