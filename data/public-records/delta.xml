@@ -5,6 +5,15 @@
     <link>https://mississippideltareport.com/</link>
     <description>Local reporting from public records with links to original sources in the Mississippi Delta.</description>
     <item>
+      <title>Greenville adds 77 employed residents as unemployment rises to 5.7%</title>
+      <link>https://www.mdes.ms.gov/sites/mdes2026/files/files/LMI%20PDFs/labormarketdata.pdf</link>
+      <pubDate>Sun, 27 Dec 2026 19:01:44 GMT</pubDate>
+      <description>Greenville had more residents working in November and more residents looking for work. The city’s labor force grew by 93 in a month, with 77 more people employed and 16 more counted as unemployed. The Mississippi Department of Employment Security estimates that 9,235 Greenville residents had jobs in November and 563 were unemployed. The city’s jobless rate rose to 5.7% from a revised 5.6% in October. A year earlier, the city had 9,379 employed residents and 503 unemployed. Greenville’s rate was 5.1% in November 2025, six-tenths of a percentage point below the latest estimate. Washington County, which includes Greenville, also saw both counts rise over the month. Employment climbed from 14,748 to 14,873. The number of unemployed residents rose from 782 to 799, bringing the county’s unemployment rate to 5.1% from 5%. The state’s preliminary November 2026 estimates count people by where they live. Mississippi’s comparable unemployment rate was 3.4% before seasonal adjustment. Supporting records: November 2026 labor force tables and county rankings https://www.mdes.ms.gov/sites/mdes2026/files/files/LMI%20PDFs/labormarketdata.pdf . Labor market publications https://www.mdes.ms.gov/labor-market-information-publications .</description>
+      <guid isPermaLink="false">greenville-washington-jobless-november-dec27-2026</guid>
+      <source url="https://www.mdes.ms.gov/sites/mdes2026/files/files/LMI%20PDFs/labormarketdata.pdf">Mississippi Department of Employment Security</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/greenville-washington-jobless-november-dec27-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Greenwood faces three nights at freezing or colder as Greenville and Cleveland stay above 32</title>
       <link>https://api.weather.gov/products/b2b7a0ba-c766-466c-b0d4-dd23b7a8be14</link>
       <pubDate>Sat, 26 Dec 2026 19:10:09 GMT</pubDate>
