@@ -5,6 +5,24 @@
     <link>https://www.tva.com/learn/stem-awards</link>
     <description>Verified local entries from the TVA STEM classroom award roster.</description>
     <item>
+      <title>Tupelo rain chances climb from 21% late Sunday afternoon to 85% at midnight</title>
+      <link>https://api.weather.gov/products/84825cbc-f74a-402f-9495-ddd905b97c0d</link>
+      <pubDate>Tue, 29 Dec 2026 19:03:02 GMT</pubDate>
+      <description>Tupelo’s first Monday morning commute of 2027 could be a wet one. The National Weather Service forecasts a 65% chance of precipitation at 7 a.m. Jan. 4, with temperatures near 52 degrees. The change begins Sunday evening. Tuesday afternoon’s hourly forecast for Tupelo puts the chance of precipitation at 21% at 5 p.m. Sunday, Jan. 3, then 61% at 6 p.m. and 85% at midnight. For Sunday night as a whole, the weather service puts the chance of showers at 90%. By noon Monday, the hourly chance of precipitation falls to 45% as temperatures reach 57 degrees. Saturday looks drier for outdoor plans. The forecast calls for a high near 65 and an 8% chance of precipitation at noon. Sunday’s high is forecast near 64. Forecasters in Memphis said Tuesday that a front approaching the Mississippi Valley could bring gusty winds along with the rain early next week. They said it was too early to pin down the details. Supporting records: Dec. 29 forecast discussion https://api.weather.gov/products/84825cbc-f74a-402f-9495-ddd905b97c0d . Tupelo hourly outlook https://api.weather.gov/gridpoints/MEG/93,29/forecast/hourly . Tupelo daily and overnight outlook https://api.weather.gov/gridpoints/MEG/93,29/forecast .</description>
+      <guid isPermaLink="false">tupelo-sunday-night-showers-january-dec29-2026</guid>
+      <source url="https://api.weather.gov/products/84825cbc-f74a-402f-9495-ddd905b97c0d">National Weather Service in Memphis</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/tupelo-sunday-night-showers-january-dec29-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
+      <title>Tupelo sets two New Year’s Eve fireworks shows four hours apart</title>
+      <link>https://www.tupelo.net/events/newyear/</link>
+      <pubDate>Tue, 29 Dec 2026 19:03:01 GMT</pubDate>
+      <description>Tupelo families can see fireworks at 8 p.m. Thursday, Dec. 31, at Fairpark, four hours before the midnight ball drop and a second fireworks show. Admission to the downtown New Year’s Eve party is free, according to Visit Tupelo. Blind Eye DJ opens KidsFest at 6 p.m. on the BNA Bank Stage at Fairpark, 71 East Troy St. Dr. Zarr’s Amazing Funk Monster plays from 9 to 10:15 p.m. G3 starts at 10:30 p.m. and is scheduled to finish at 12:15 a.m. Friday, Jan. 1. On the Broadway stage, Pothole Paradise plays from 6 to 7:30 p.m. The ShotgunBillys start at 8 p.m., just as the KidsFest fireworks begin at Fairpark, and finish at 9:30 p.m. Even Odds plays from 10 to 11:45 p.m. The National Weather Service’s Tuesday afternoon forecast for Tupelo calls for 48 degrees at 6 p.m., 43 at the first fireworks show and 39 at midnight. The forecast puts the chance of precipitation at 1% at midnight. Supporting records: Visit Tupelo event schedule https://www.tupelo.net/events/newyear/ . Holiday guide https://www.tupelo.net/blog/tupelo-holiday-guide/ . Tupelo hourly forecast https://api.weather.gov/gridpoints/MEG/93,29/forecast/hourly .</description>
+      <guid isPermaLink="false">fairpark-two-fireworks-new-year-dec29-2026</guid>
+      <source url="https://www.tupelo.net/events/newyear/">Visit Tupelo and the National Weather Service</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/fairpark-two-fireworks-new-year-dec29-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>ICC’s Tupelo campus opens spring registration Jan. 4, with tuition deadline four days later</title>
       <link>https://www.iccms.edu/RegistrationInformation</link>
       <pubDate>Mon, 28 Dec 2026 19:19:41 GMT</pubDate>
