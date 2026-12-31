@@ -5,6 +5,15 @@
     <link>https://unionnewsms.com/</link>
     <description>Verified public records for Union County, Mississippi, with original sources for each item.</description>
     <item>
+      <title>Union County appeared in drought on 33 weekly maps in 2026, up from nine</title>
+      <link>https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28145&amp;startdate=01/01/2025&amp;enddate=12/29/2026&amp;statisticsType=1</link>
+      <pubDate>Thu, 31 Dec 2026 19:14:38 GMT</pubDate>
+      <description>Drought affected at least part of Union County on 33 of the 52 weekly U.S. Drought Monitor maps dated in 2026, up from nine maps in 2025. The final reading put just over a tenth of the county in drought. A Union County News review of the weekly area figures found two long stretches when drought covered the whole county. The first ran for five maps from April 21 through May 19. The second lasted 11 maps, from Sept. 22 through Dec. 1. With one more countywide reading on Jan. 6, that brought the full-year count to 17 weeks with drought across all of Union County, compared with one in 2025. The county also reached levels of drought it avoided last year. Thirteen weekly maps in 2026 showed severe drought or worse somewhere in the county, including six with extreme drought. On Dec. 1, severe drought or worse covered 80.16% of the county. By Dec. 15, only moderate drought remained, covering 11.36%. That figure held through the Dec. 29 map released Thursday, Dec. 31. Another 87.26% of the land area ended the year classified as abnormally dry, a step below drought. The remaining 1.38% was outside both categories. Supporting records: Union County weekly land area data for 2025 and 2026 https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28145&amp;startdate=01/01/2025&amp;enddate=12/29/2026&amp;statisticsType=1 . Dec. 29 Mississippi map released Dec. 31 https://droughtmonitor.unl.edu/data/png/20261229/20261229_ms_text.png . Area calculations https://droughtmonitor.unl.edu/About/AbouttheData/StatisticsExplanation.aspx . Drought categories https://droughtmonitor.unl.edu/About/WhatistheUSDM.aspx .</description>
+      <guid isPermaLink="false">union-year-drought-weekly-dec31-2026</guid>
+      <source url="https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28145&amp;startdate=01/01/2025&amp;enddate=12/29/2026&amp;statisticsType=1">U.S. Drought Monitor</source>
+      <media:content url="https://raw.githubusercontent.com/wallyrebel/MississippiNewsGroup/main/data/public-records/union-year-drought-weekly-dec31-2026.png" type="image/png" medium="image" width="1440" height="810" />
+    </item>
+    <item>
       <title>Flu accounts for 7.46% of emergency visits in Union, Pontotoc and Tippah area</title>
       <link>https://data.cdc.gov/resource/rdmq-nq56.json?fips=28145&amp;week_end=2026-12-26T00%3A00%3A00.000</link>
       <pubDate>Wed, 30 Dec 2026 19:02:45 GMT</pubDate>
